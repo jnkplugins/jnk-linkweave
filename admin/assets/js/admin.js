@@ -1006,6 +1006,201 @@
         document.addEventListener( "jnk_linkweave:broken-reload", () => renderBroken( { quiet: true } ) );
     }
 
+    /* ---------- Settings layout: grouped menu, one section at a time ---------- */
+
+    /**
+     * The form's h2 blocks and every row tagged data-lw-section="<slug>" (Pro
+     * modules add those) become sections; a menu on the left shows one at a
+     * time. Fields only move between tables inside the same form, so saving
+     * reads them exactly as before. Unknown slugs stay where they are.
+     */
+    ( function buildSettingsLayout() {
+        const form = document.getElementById( "jnk-linkweave-settings-form" );
+        const L    = cfg.settingsLayout;
+        if ( ! form || ! L || ! L.sections ) {
+            return;
+        }
+        const secs = {};
+        const make = ( slug ) => {
+            const d = document.createElement( "div" );
+            d.className = "lw-sec";
+            d.setAttribute( "data-lw-panel", slug );
+            d.id = "lw-sec-" + slug;
+            secs[ slug ] = d;
+            return d;
+        };
+        // 1. Split the form at each tagged h2.
+        const bar = form.querySelector( ".lw-save-bar" );
+        let cur = null;
+        Array.from( form.children ).forEach( ( el ) => {
+            if ( el === bar ) {
+                return;
+            }
+            if ( el.tagName === "H2" && el.dataset.lwSection && L.sections[ el.dataset.lwSection ] ) {
+                cur = make( el.dataset.lwSection );
+                form.insertBefore( cur, bar );
+            }
+            if ( cur ) {
+                cur.appendChild( el );
+            }
+        } );
+        // 2. Tagged rows go to their own section (made on first use).
+        form.querySelectorAll( "tr[data-lw-section]" ).forEach( ( tr ) => {
+            const slug = tr.dataset.lwSection;
+            if ( ! L.sections[ slug ] || tr.closest( ".lw-sec" ) === secs[ slug ] ) {
+                return;
+            }
+            if ( ! secs[ slug ] ) {
+                const d = make( slug );
+                const h = document.createElement( "h2" );
+                h.className = "jnkui-section-title";
+                h.textContent = L.sections[ slug ][ 0 ];
+                const t = document.createElement( "table" );
+                t.className = "form-table";
+                t.setAttribute( "role", "presentation" );
+                t.appendChild( document.createElement( "tbody" ) );
+                d.append( h, t );
+                form.insertBefore( d, bar );
+            }
+            secs[ slug ].querySelector( "tbody" ).appendChild( tr );
+        } );
+        // 3. The License card (outside the form).
+        const lic = document.querySelector( ".lw-sec-license[data-lw-section]" );
+        if ( lic && L.sections.license ) {
+            lic.classList.add( "lw-sec" );
+            lic.setAttribute( "data-lw-panel", "license" );
+            secs.license = lic;
+        }
+        const order = Object.keys( L.sections ).filter( ( s ) => secs[ s ] );
+        if ( ! order.length ) {
+            return;
+        }
+
+        // 4. Layout: menu | form (+ license).
+        const wrap = document.createElement( "div" );
+        wrap.className = "lw-set-layout";
+        const nav  = document.createElement( "nav" );
+        nav.className = "lw-set-nav";
+        nav.setAttribute( "aria-label", L.nav || "Settings sections" );
+        const main = document.createElement( "div" );
+        main.className = "lw-set-main";
+        form.parentNode.insertBefore( wrap, form );
+        wrap.append( nav, main );
+        main.appendChild( form );
+        if ( secs.license ) {
+            main.appendChild( secs.license );
+        }
+
+        const find = document.createElement( "input" );
+        find.type = "search";
+        find.className = "lw-set-find";
+        find.placeholder = L.find || "Find a setting…";
+        find.setAttribute( "aria-label", find.placeholder );
+        nav.appendChild( find );
+        const links = {};
+        let group = null;
+        order.forEach( ( slug ) => {
+            const g = L.sections[ slug ][ 1 ];
+            if ( g !== group && L.groups && L.groups[ g ] ) {
+                const h = document.createElement( "div" );
+                h.className = "lw-set-group";
+                h.setAttribute( "aria-hidden", "true" );
+                h.textContent = L.groups[ g ];
+                nav.appendChild( h );
+            }
+            group = g;
+            const a = document.createElement( "a" );
+            a.href = "#lw-sec-" + slug;
+            a.textContent = L.sections[ slug ][ 0 ];
+            a.dataset.panel = slug;
+            a.addEventListener( "click", ( e ) => {
+                e.preventDefault();
+                show( slug, true );
+            } );
+            nav.appendChild( a );
+            links[ slug ] = a;
+        } );
+        const empty = document.createElement( "p" );
+        empty.className = "lw-set-empty";
+        empty.textContent = L.noMatch || "";
+        empty.hidden = true;
+        nav.appendChild( empty );
+
+        function show( slug, user ) {
+            if ( ! secs[ slug ] ) {
+                slug = order[ 0 ];
+            }
+            order.forEach( ( s ) => {
+                secs[ s ].hidden = s !== slug;
+                links[ s ].classList.toggle( "is-active", s === slug );
+                if ( s === slug ) {
+                    links[ s ].setAttribute( "aria-current", "true" );
+                } else {
+                    links[ s ].removeAttribute( "aria-current" );
+                }
+            } );
+            // Nothing to save on the License card.
+            form.hidden = slug === "license";
+            try {
+                window.sessionStorage.setItem( "lwSettingsSection", slug );
+            } catch ( e ) {}
+            if ( user && window.history && window.history.replaceState ) {
+                window.history.replaceState( null, "", "#lw-sec-" + slug );
+            }
+        }
+        function fromHash() {
+            const h = window.location.hash.slice( 1 );
+            if ( ! h ) {
+                return false;
+            }
+            let el = null;
+            try {
+                el = document.getElementById( decodeURIComponent( h ) );
+            } catch ( e ) {}
+            const sec = el && el.closest( ".lw-sec" );
+            if ( ! sec ) {
+                return false;
+            }
+            show( sec.getAttribute( "data-lw-panel" ) );
+            if ( el !== sec ) {
+                window.setTimeout( () => el.scrollIntoView( { block: "start" } ), 0 );
+            }
+            return true;
+        }
+        if ( ! fromHash() ) {
+            let last = null;
+            try {
+                last = window.sessionStorage.getItem( "lwSettingsSection" );
+            } catch ( e ) {}
+            show( last || order[ 0 ] );
+        }
+        window.addEventListener( "hashchange", fromHash );
+
+        find.addEventListener( "input", () => {
+            const q = find.value.trim().toLowerCase();
+            let shown = 0;
+            order.forEach( ( s ) => {
+                const hit = ! q || ( links[ s ].textContent + " " + secs[ s ].textContent ).toLowerCase().includes( q );
+                links[ s ].hidden = ! hit;
+                if ( hit ) {
+                    shown++;
+                }
+            } );
+            nav.querySelectorAll( ".lw-set-group" ).forEach( ( h ) => {
+                let n = h.nextElementSibling, any = false;
+                while ( n && n.tagName === "A" ) {
+                    if ( ! n.hidden ) {
+                        any = true;
+                    }
+                    n = n.nextElementSibling;
+                }
+                h.hidden = ! any;
+            } );
+            empty.hidden = shown > 0;
+        } );
+        document.body.classList.add( "lw-settings-sections" );
+    } )();
+
     /* ---------- Settings save ---------- */
 
     const settingsForm = document.getElementById( "jnk-linkweave-settings-form" );

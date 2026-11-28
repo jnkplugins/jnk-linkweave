@@ -4,7 +4,7 @@ Tags: internal links, internal linking, broken links, orphan pages, seo
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.28.1
+Stable tag: 1.29.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -169,6 +169,10 @@ alongside its build output, so no external download is needed to read or rebuild
 Running that regenerates the build output from the source. No other build step is required.
 
 == Changelog ==
+
+= 1.29.0 =
+* Changed: Settings has a menu on the left, grouped into Suggestions, On your site and Site, and shows one section at a time instead of one long page. A "Find a setting" box filters the menu, and the screen remembers the section you were on. The Save button stays in view.
+* Changed: on/off options are switches, and the "delete data with the plugin" option sits in its own Data section. Nothing about your saved settings changes.
 
 = 1.28.1 =
 * Fixed: on Sites you link to, the column headings (Links, Posts, Nofollow, Sponsored) sat on the left while the numbers under them sat on the right, so it was hard to tell which number belonged to which heading. Headings and numbers now line up on the right. The same fix applies to the number columns of the Pro reports (Anchor Text, Competing pages, Snapshots, Links per post and others).

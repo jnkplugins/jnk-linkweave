@@ -26,12 +26,8 @@ foreach ( $selected_types as $jnk_linkweave_t ) {
     __( "Choose what Linkweave reads and how picky its suggestions are.", "jnk-linkweave" )
 );
 ?>
-    <?php if ( has_action( "jnk_linkweave_settings_after" ) ) : ?>
-        <?php // The license card sits under the settings; the same jump link as in every JnK plugin. ?>
-        <p style="margin:0 0 8px;text-align:end"><a href="#lp-jnk-linkweave-license"><?php esc_html_e( "License", "jnk-linkweave" ); ?> &darr;</a></p>
-    <?php endif; ?>
     <form id="jnk-linkweave-settings-form" onsubmit="return false;">
-        <h2 class="jnkui-section-title"><?php esc_html_e( "What Linkweave reads", "jnk-linkweave" ); ?></h2>
+        <h2 class="jnkui-section-title" data-lw-section="reads"><?php esc_html_e( "What Linkweave reads", "jnk-linkweave" ); ?></h2>
         <p class="jnkui-section-desc"><?php esc_html_e( "Which content is used for suggestions and reports.", "jnk-linkweave" ); ?></p>
         <table class="form-table" role="presentation">
             <tbody>
@@ -65,7 +61,7 @@ foreach ( $selected_types as $jnk_linkweave_t ) {
             </tr>
             </tbody>
         </table>
-        <h2 class="jnkui-section-title"><?php esc_html_e( "Suggestions", "jnk-linkweave" ); ?></h2>
+        <h2 class="jnkui-section-title" data-lw-section="matching"><?php esc_html_e( "Matching", "jnk-linkweave" ); ?></h2>
         <p class="jnkui-section-desc"><?php esc_html_e( "How link ideas are picked and shown in the editor.", "jnk-linkweave" ); ?></p>
         <table class="form-table" role="presentation">
             <tbody>
@@ -109,7 +105,7 @@ foreach ( $selected_types as $jnk_linkweave_t ) {
             ?>
             </tbody>
         </table>
-        <h2 class="jnkui-section-title"><?php esc_html_e( "If you remove the plugin", "jnk-linkweave" ); ?></h2>
+        <h2 class="jnkui-section-title" data-lw-section="data"><?php esc_html_e( "If you remove the plugin", "jnk-linkweave" ); ?></h2>
         <p class="jnkui-section-desc"><?php esc_html_e( "Your data is kept unless you say otherwise.", "jnk-linkweave" ); ?></p>
         <table class="form-table" role="presentation">
             <tbody>
@@ -138,7 +134,7 @@ foreach ( $selected_types as $jnk_linkweave_t ) {
             </tbody>
         </table>
 
-        <p style="display:flex;align-items:center;gap:10px"><button type="button" class="button button-primary" data-action="save-settings"><?php esc_html_e( "Save settings", "jnk-linkweave" ); ?></button> <span id="jnk-linkweave-settings-status" class="jnkui-muted"></span></p>
+        <p class="lw-save-bar" style="display:flex;align-items:center;gap:10px"><button type="button" class="button button-primary" data-action="save-settings"><?php esc_html_e( "Save settings", "jnk-linkweave" ); ?></button> <span id="jnk-linkweave-settings-status" class="jnkui-muted"></span></p>
     </form>
     <?php
     /**
@@ -146,6 +142,12 @@ foreach ( $selected_types as $jnk_linkweave_t ) {
      * settings and licensing live on one screen instead of under WP → Settings.
      * The free build emits nothing.
      */
+    ob_start();
     do_action( "jnk_linkweave_settings_after", $settings );
+    $jnk_linkweave_after = (string) ob_get_clean();
+    if ( "" !== trim( $jnk_linkweave_after ) ) {
+        // Its own section in the Settings menu.
+        echo '<div class="lw-sec-license" data-lw-section="license">' . $jnk_linkweave_after . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup printed by the extension, captured as-is.
+    }
     ?>
 <?php \JnkLinkweave\Admin\UI::close(); ?>

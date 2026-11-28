@@ -394,6 +394,31 @@ class Admin {
             "restUrl"   => esc_url_raw( rest_url( "jnk-linkweave/v1/" ) ),
             "nonce"     => wp_create_nonce( "wp_rest" ),
             "isPro"     => Rules_Engine::is_pro(),
+            // Settings menu: groups, then each section's label and group, in
+            // menu order. Rows a Pro module adds carry data-lw-section="<slug>".
+            "settingsLayout" => [
+                "groups"   => [
+                    "suggest" => __( "Suggestions", "jnk-linkweave" ),
+                    "site"    => __( "On your site", "jnk-linkweave" ),
+                    "admin"   => __( "Site", "jnk-linkweave" ),
+                ],
+                "sections" => [
+                    "reads"    => [ __( "What Linkweave reads", "jnk-linkweave" ), "suggest" ],
+                    "matching" => [ __( "Matching", "jnk-linkweave" ), "suggest" ],
+                    "priority" => [ __( "Priority pages", "jnk-linkweave" ), "suggest" ],
+                    "ai"       => [ __( "AI", "jnk-linkweave" ), "suggest" ],
+                    "related"  => [ __( "Related posts", "jnk-linkweave" ), "site" ],
+                    "preview"  => [ __( "Link preview cards", "jnk-linkweave" ), "site" ],
+                    "clicks"   => [ __( "Click counting", "jnk-linkweave" ), "site" ],
+                    "broken"   => [ __( "Broken link emails", "jnk-linkweave" ), "site" ],
+                    "access"   => [ __( "Who can use it", "jnk-linkweave" ), "admin" ],
+                    "data"     => [ __( "Data", "jnk-linkweave" ), "admin" ],
+                    "license"  => [ __( "License", "jnk-linkweave" ), "admin" ],
+                ],
+                "find"     => __( "Find a setting…", "jnk-linkweave" ),
+                "noMatch"  => __( "No setting matches.", "jnk-linkweave" ),
+                "nav"      => __( "Settings sections", "jnk-linkweave" ),
+            ],
             // Times on these screens in the site's zone, like the Overview.
             "siteTz"     => wp_timezone_string(),
             "siteOffset" => (int) wp_timezone()->getOffset( new \DateTimeImmutable( "now" ) ),
