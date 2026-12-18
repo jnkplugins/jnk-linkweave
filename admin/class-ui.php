@@ -111,8 +111,12 @@ class UI {
 
         echo '<div class="jnkui-topbar-end">'
             . '<a href="https://jnkplugins.com/jnk-linkweave/faq.php" target="_blank" rel="noopener">' . esc_html__( "Help", "jnk-linkweave" ) . "</a>"
-            . self::tab( "-settings", __( "Settings", "jnk-linkweave" ), $current )
-            . "</div>";
+            . ( current_user_can( Feedback::CAPABILITY )
+                ? '<a class="jnkui-tab' . ( "-feedback" === $current ? " is-active" : "" ) . '" href="' . esc_url( Feedback::url() ) . '"'
+                    . ( "-feedback" === $current ? ' aria-current="page"' : "" ) . ">" . esc_html__( "Feedback", "jnk-linkweave" ) . "</a>"
+                : "" );
+        echo self::tab( "-settings", __( "Settings", "jnk-linkweave" ), $current ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_* in tab().
+        echo "</div>";
         echo "</div>";
 
         // Admin notices are moved by WordPress to just after this marker.

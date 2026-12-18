@@ -467,7 +467,10 @@ class Tokenizer {
         if ( preg_match( "/[\\x{FF01}-\\x{FF5E}]/u", $text ) ) {
             $text = (string) preg_replace_callback(
                 "/[\\x{FF01}-\\x{FF5E}]/u",
-                static fn( $m ) => chr( mb_ord( $m[0], "UTF-8" ) - 0xFEE0 ),
+                // U+FF01-FF5E is 3 bytes in UTF-8 (EF BC/BD xx): the code point from
+                // its last two bytes, then shifted down to ASCII 0x21-0x7E. Byte math,
+                // not mb_ord(), which Plugin Check counts as a WordPress 7.1 polyfill.
+                static fn( $m ) => chr( ( ( ( ord( $m[0][1] ) & 0x3F ) << 6 ) | ( ord( $m[0][2] ) & 0x3F ) ) + 0xF000 - 0xFEE0 ),
                 $text
             );
         }

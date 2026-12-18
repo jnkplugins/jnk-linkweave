@@ -1093,16 +1093,15 @@ class Cron {
         }
         global $wpdb;
         $now    = current_time( "mysql", true );
-        $values = [];
         $args   = [ self::external_table() ];
         foreach ( $rows as $r ) {
-            $checked  = array_pop( $r );
-            $values[] = "(%d, %s, %s, %s, %s, %d, %d, %d, %d, %d, " . ( null === $checked ? "NULL" : "%s" ) . ", %s)";
-            $args     = array_merge( $args, $r, null === $checked ? [] : [ $checked ], [ $now ] );
+            // A never-checked row stores NULL: "" goes through NULLIF(%s, "").
+            $checked = array_pop( $r );
+            $args    = array_merge( $args, $r, [ null === $checked ? "" : (string) $checked, $now ] );
         }
+        // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- one 12-placeholder group per row, repeated count( $rows ) times; $args holds 12 values per row plus the table.
         $wpdb->query( $wpdb->prepare(
-            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- VALUES built from placeholders.
-            "INSERT IGNORE INTO %i (source_post_id, url, url_hash, domain, anchor_text, nofollow, sponsored, ugc, is_broken, http_code, last_checked, created_at) VALUES " . implode( ", ", $values ),
+            "INSERT IGNORE INTO %i (source_post_id, url, url_hash, domain, anchor_text, nofollow, sponsored, ugc, is_broken, http_code, last_checked, created_at) VALUES " . implode( ", ", array_fill( 0, count( $rows ), "(%d, %s, %s, %s, %s, %d, %d, %d, %d, %d, NULLIF(%s, ''), %s)" ) ),
             $args
         ) );
     }
@@ -1186,13 +1185,10 @@ class Cron {
 
             $wpdb->query( $wpdb->prepare(
                 "INSERT INTO %i (source_post_id, target_post_id, target_url, anchor_text, is_broken, last_checked, created_at)
-                 VALUES (%d, %d, %s, %s, %d, " . ( null === $last_checked ? "NULL" : "%s" ) . ", %s)
+                 VALUES (%d, %d, %s, %s, %d, NULLIF(%s, ''), %s)
                  ON DUPLICATE KEY UPDATE anchor_text = VALUES(anchor_text), target_url = VALUES(target_url)",
-                array_merge(
-                    [ $table, $source_id, $target_id, $stored_url, $stored_anchor, $is_broken ],
-                    null === $last_checked ? [] : [ (string) $last_checked ],
-                    [ current_time( "mysql", true ) ]
-                )
+                // A never-checked link stores NULL: "" goes through NULLIF(%s, "").
+                [ $table, $source_id, $target_id, $stored_url, $stored_anchor, $is_broken, null === $last_checked ? "" : (string) $last_checked, current_time( "mysql", true ) ]
             ) );
             $written++;
         }

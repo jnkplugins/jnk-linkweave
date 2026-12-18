@@ -39,8 +39,8 @@ class Dates {
             if ( "in %s" === $pattern ) {
                 // No Linkweave translation for this language: WordPress's own
                 // words, which every language WordPress ships has.
-                // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- core's string on purpose.
-                $pattern = __( "%s from now" );
+                /* translators: %s: human-readable time difference, e.g. "13 days". */
+                $pattern = __( "%s from now" ); // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- core's string on purpose.
             }
             return sprintf( $pattern, human_time_diff( $now, $ts ) );
         }
@@ -49,8 +49,8 @@ class Dates {
         if ( "%s ago" === $pattern ) {
             // An Arabic site read "(37 ثانية ago)": the number translated by
             // WordPress, "ago" not. Fall back to WordPress's own "%s ago".
-            // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- core's string on purpose.
-            $pattern = __( "%s ago" );
+            /* translators: %s: human-readable time difference, e.g. "13 days". */
+            $pattern = __( "%s ago" ); // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- core's string on purpose.
         }
         return sprintf( $pattern, human_time_diff( $ts, $now ) );
     }

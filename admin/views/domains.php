@@ -98,9 +98,10 @@ UI::open(
     </div>
     <?php if ( ! $rows ) : ?>
         <div class="jnkui-card-body"><?php
-        echo "" === $search // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+        $empty = "" === $search
             ? UI::empty_state( __( "No links to other sites yet", "jnk-linkweave" ), __( "Your posts link only to your own site, or the links have not been read yet. Linkweave reads them when it builds the index and once a day.", "jnk-linkweave" ), "", "link" )
             : UI::empty_state( __( "Nothing to show", "jnk-linkweave" ), __( "No site matches that filter.", "jnk-linkweave" ), "", "search" );
+        echo $empty; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
         ?></div>
     <?php else : ?>
         <div class="jnkui-table-wrap"><table class="jnkui-table jnk-stack">

@@ -31,9 +31,10 @@ $rule_in     = \JnkLinkweave\Rules_Engine::rule_inbound_counts();
 $broken      = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE is_broken = 1", $links_table ) );
 $link_total  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE target_post_id > 0", $links_table ) );
 $rules       = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE is_active = 1", $wpdb->prefix . "jnk_linkweave_rules" ) );
+$not_in_ids  = \JnkLinkweave\Woo_Pages::not_in_ids();
 $top_linked  = $wpdb->get_results( $wpdb->prepare(
-    "SELECT target_post_id AS post_id, COUNT(*) AS n FROM %i WHERE target_post_id > 0" . \JnkLinkweave\Woo_Pages::sql_exclude( "target_post_id" ) . " GROUP BY target_post_id ORDER BY n DESC LIMIT 5",
-    $links_table
+    "SELECT target_post_id AS post_id, COUNT(*) AS n FROM %i WHERE target_post_id > 0 AND target_post_id NOT IN (" . implode( ",", array_fill( 0, count( $not_in_ids ), "%d" ) ) . ") GROUP BY target_post_id ORDER BY n DESC LIMIT 5",
+    array_merge( [ $links_table ], $not_in_ids )
 ) );
 // Link coverage: how many published posts receive 0, 1-2, 3-5 and 6+ internal links.
 $types_in    = \JnkLinkweave\REST_API::report_post_types();
@@ -41,9 +42,9 @@ $coverage    = [ 0 => 0, 1 => 0, 3 => 0, 6 => 0 ];
 $inbound_all = $wpdb->get_results( $wpdb->prepare(
     // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() list built from %s placeholders.
     "SELECT p.ID AS id, COUNT(l.id) AS n FROM {$wpdb->posts} p LEFT JOIN %i l ON l.target_post_id = p.ID
-     WHERE p.post_status = 'publish' AND p.post_type IN (" . implode( ",", array_fill( 0, count( $types_in ), "%s" ) ) . ")" . \JnkLinkweave\Woo_Pages::sql_exclude( "p.ID" ) . "
+     WHERE p.post_status = 'publish' AND p.post_type IN (" . implode( ",", array_fill( 0, count( $types_in ), "%s" ) ) . ") AND p.ID NOT IN (" . implode( ",", array_fill( 0, count( $not_in_ids ), "%d" ) ) . ")
      GROUP BY p.ID",
-    array_merge( [ $links_table ], $types_in )
+    array_merge( [ $links_table ], $types_in, $not_in_ids )
 ) );
 foreach ( (array) $inbound_all as $row ) {
     // Saved links plus auto-link rule links, so "No links in" matches the orphan count.

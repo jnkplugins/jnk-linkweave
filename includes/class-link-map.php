@@ -29,13 +29,14 @@ class Link_Map {
         $links_t = $wpdb->prefix . "jnk_linkweave_links";
         $types   = REST_API::report_post_types();
         $in      = implode( ",", array_fill( 0, count( $types ), "%s" ) );
+        $ex      = Woo_Pages::not_in_ids();
         $posts   = $wpdb->get_results( $wpdb->prepare(
             // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() list built from %s placeholders.
             "SELECT p.ID AS id, p.post_title AS t, p.post_type AS pt, COUNT(l.id) AS n FROM {$wpdb->posts} p
              LEFT JOIN %i l ON l.target_post_id = p.ID
-             WHERE p.post_status = 'publish' AND p.post_type IN ($in)" . Woo_Pages::sql_exclude( "p.ID" ) . "
+             WHERE p.post_status = 'publish' AND p.post_type IN ($in) AND p.ID NOT IN (" . implode( ",", array_fill( 0, count( $ex ), "%d" ) ) . ")
              GROUP BY p.ID, p.post_title, p.post_type ORDER BY n DESC, p.ID DESC LIMIT %d",
-            array_merge( [ $links_t ], $types, [ self::MAX_POSTS ] )
+            array_merge( [ $links_t ], $types, $ex, [ self::MAX_POSTS ] )
         ) );
 
         // Topic = the post's main category: its most-used category other than the
@@ -45,14 +46,14 @@ class Link_Map {
         $type_idx = [];
         $type_list = [];
         if ( $posts ) {
-            $ids  = implode( ",", array_map( static fn( $r ) => (int) $r->id, $posts ) );
-            $cats = $wpdb->get_results(
-                // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- integer list built above.
+            $post_ids = array_map( static fn( $r ) => (int) $r->id, $posts );
+            $cats     = $wpdb->get_results( $wpdb->prepare(
                 "SELECT tr.object_id AS id, t.name, tt.term_id, tt.count FROM {$wpdb->term_relationships} tr
                  JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.taxonomy = 'category'
                  JOIN {$wpdb->terms} t ON t.term_id = tt.term_id
-                 WHERE tr.object_id IN ($ids) AND tt.term_id <> " . (int) get_option( "default_category" )
-            );
+                 WHERE tr.object_id IN (" . implode( ",", array_fill( 0, count( $post_ids ), "%d" ) ) . ") AND tt.term_id <> %d",
+                array_merge( $post_ids, [ (int) get_option( "default_category" ) ] )
+            ) );
             $best = [];
             foreach ( $cats as $c ) {
                 $cur = $best[ (int) $c->id ] ?? null;

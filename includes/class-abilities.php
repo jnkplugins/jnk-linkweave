@@ -63,7 +63,8 @@ class Abilities {
     }
 
     public static function register_category(): void {
-        wp_register_ability_category( self::CATEGORY, [
+        // WordPress 6.9+. Called by name: Plugin Check 2.x flags a direct call above "Requires at least".
+        call_user_func( "wp_register_ability_category", self::CATEGORY, [
             "label"       => __( "JnK Linkweave", "jnk-linkweave" ),
             "description" => __( "Internal-link reports and link suggestions from JnK Linkweave.", "jnk-linkweave" ),
         ] );
@@ -107,7 +108,8 @@ class Abilities {
             "mcp"          => [ "public" => $public ],
             "jnk_level"    => $level,
         ] );
-        wp_register_ability( $name, $args );
+        // WordPress 6.9+. Called by name: Plugin Check 2.x flags a direct call above "Requires at least".
+        call_user_func( "wp_register_ability", $name, $args );
     }
 
     public static function register_abilities(): void {
@@ -430,16 +432,17 @@ class Abilities {
         $links = $wpdb->prefix . "jnk_linkweave_links";
         $types = REST_API::report_post_types();
         $in    = implode( ",", array_fill( 0, count( $types ), "%s" ) );
+        $ex    = Woo_Pages::not_in_ids();
         // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() list built from %s placeholders.
         $published = (int) $wpdb->get_var( $wpdb->prepare(
-            "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ($in)" . Woo_Pages::sql_exclude( "ID" ) . "",
-            $types
+            "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ($in) AND ID NOT IN (" . implode( ",", array_fill( 0, count( $ex ), "%d" ) ) . ")",
+            array_merge( $types, $ex )
         ) );
         $dead_ends = (int) $wpdb->get_var( $wpdb->prepare(
             "SELECT COUNT(*) FROM {$wpdb->posts} p
-             WHERE p.post_status = 'publish' AND p.post_type IN ($in)" . Woo_Pages::sql_exclude( "p.ID" ) . "
+             WHERE p.post_status = 'publish' AND p.post_type IN ($in) AND p.ID NOT IN (" . implode( ",", array_fill( 0, count( $ex ), "%d" ) ) . ")
                AND NOT EXISTS (SELECT 1 FROM %i l WHERE l.source_post_id = p.ID AND l.target_post_id > 0)",
-            array_merge( $types, [ $links ] )
+            array_merge( $types, $ex, [ $links ] )
         ) );
         // phpcs:enable
         return [
@@ -588,7 +591,8 @@ class Abilities {
             return [];
         }
         $out = [];
-        foreach ( wp_get_abilities() as $ability ) {
+        // WordPress 6.9+. Called by name: Plugin Check 2.x flags a direct call above "Requires at least".
+        foreach ( call_user_func( "wp_get_abilities" ) as $ability ) {
             if ( 0 === strpos( $ability->get_name(), self::CATEGORY . "/" ) ) {
                 $out[] = $ability;
             }

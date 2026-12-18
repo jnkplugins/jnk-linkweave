@@ -720,12 +720,13 @@ class Rules_Engine {
 
         if ( ! empty( $active ) ) {
             $phrases = self::rule_phrases( $active );
+            $ex      = Woo_Pages::not_in_ids();
             // Oldest first, so a new post never takes the budget from an old one that
             // already shows the link.
             $posts = $wpdb->get_results( $wpdb->prepare(
                 // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() placeholder list is built from %s at runtime; post types are the prepared args.
-                "SELECT ID, post_content FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ($in)" . Woo_Pages::sql_exclude( "ID" ) . " ORDER BY post_date ASC, ID ASC",
-                $post_types
+                "SELECT ID, post_content FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ($in) AND ID NOT IN (" . implode( ",", array_fill( 0, count( $ex ), "%d" ) ) . ") ORDER BY post_date ASC, ID ASC",
+                array_merge( $post_types, $ex )
             ) );
 
             // Count the text visitors get: the_content turns quotes curly

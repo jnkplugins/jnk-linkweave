@@ -25,6 +25,8 @@ class Admin {
         Posts_Column::register();
         // AI assistants screen: switches, MCP Adapter install, access log.
         Assistants::register();
+        // Feedback screen: mails the plugin's makers through wp_mail() (free).
+        Feedback::register();
     }
 
     /** @param array<string,mixed> $tests */
@@ -50,9 +52,10 @@ class Admin {
                 "label"       => __( "JnK Linkweave is missing database tables", "jnk-linkweave" ),
                 "status"      => "critical",
                 "badge"       => $badge,
-                "description" => "<p>" . esc_html__( "Link suggestions and the reports cannot work without these tables. Send this list to support (jnkplugins.com/contact):", "jnk-linkweave" ) . "</p><p><code>"
-                    . esc_html( implode( ", ", $missing ) . ( $problem && "" !== $problem["error"] ? ": " . $problem["error"] : "" ) ) . "</code></p>",
-                "actions"     => "",
+                "description" => "<p>" . esc_html__( "Link suggestions and the reports cannot work without these tables:", "jnk-linkweave" ) . "</p><p><code>"
+                    . esc_html( implode( ", ", $missing ) . ( $problem && "" !== $problem["error"] ? ": " . $problem["error"] : "" ) ) . "</code></p>"
+                    . "<p>" . esc_html__( "Send us a note from Linkweave's Feedback page with site info ticked; it includes this list for you.", "jnk-linkweave" ) . "</p>",
+                "actions"     => '<a href="' . esc_url( Feedback::url() ) . '">' . esc_html__( "Open the Feedback page", "jnk-linkweave" ) . "</a>",
                 "test"        => "jnk_linkweave_tables",
             ];
         }
@@ -87,10 +90,12 @@ class Admin {
             return;
         }
         printf(
-            '<div class="notice notice-error"><p><strong>%s</strong> %s</p><p><code>%s</code></p></div>',
+            '<div class="notice notice-error"><p><strong>%s</strong> %s</p><p><code>%s</code></p><p><a class="button" href="%s">%s</a></p></div>',
             esc_html__( "JnK Linkweave could not create its database tables.", "jnk-linkweave" ),
-            esc_html__( "Link suggestions and the reports need them. Send the details below to support (jnkplugins.com/contact) and we will sort it out with you.", "jnk-linkweave" ),
-            esc_html( implode( ", ", $problem["tables"] ) . ( "" !== $problem["error"] ? ": " . $problem["error"] : "" ) )
+            esc_html__( "Link suggestions and the reports need them. Send us a note from the Feedback page (site info adds these details for you) and we will sort it out with you.", "jnk-linkweave" ),
+            esc_html( implode( ", ", $problem["tables"] ) . ( "" !== $problem["error"] ? ": " . $problem["error"] : "" ) ),
+            esc_url( Feedback::url() ),
+            esc_html__( "Send feedback", "jnk-linkweave" )
         );
     }
 
@@ -321,6 +326,17 @@ class Admin {
         // Premium submenus (the bulk URL Changer) register here from pro/; the free
         // build adds nothing further.
         do_action( "jnk_linkweave_register_admin_menu", self::MENU_SLUG );
+
+        // Feedback sits last before the upgrade/licence item, as in Trinity Forms
+        // and EntryVault. manage_options, whatever the Pro access settings say.
+        add_submenu_page(
+            self::MENU_SLUG,
+            __( "Feedback", "jnk-linkweave" ),
+            __( "Feedback", "jnk-linkweave" ),
+            Feedback::CAPABILITY,
+            Feedback::SLUG,
+            [ Feedback::class, "render" ]
+        );
 
         // Entry point for everyone who is not currently licensed — but the wording
         // has to match the situation. Someone running the Pro build has already

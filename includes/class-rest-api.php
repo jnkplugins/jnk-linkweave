@@ -463,16 +463,17 @@ class REST_API {
         global $wpdb;
         $types = self::report_post_types();
         $in    = implode( ",", array_fill( 0, count( $types ), "%s" ) );
+        $ex    = Woo_Pages::not_in_ids();
         $rows  = $wpdb->get_results( $wpdb->prepare(
             // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() list built from %s placeholders.
             "SELECT p.ID AS post_id, p.post_title, p.post_type, MAX(i.post_id IS NOT NULL) AS indexed
              FROM {$wpdb->posts} p
              LEFT JOIN %i i ON i.post_id = p.ID
              LEFT JOIN %i l ON l.target_post_id = p.ID
-             WHERE l.id IS NULL AND p.post_status = 'publish' AND p.post_type IN ($in)" . Woo_Pages::sql_exclude( "p.ID" ) . "
+             WHERE l.id IS NULL AND p.post_status = 'publish' AND p.post_type IN ($in) AND p.ID NOT IN (" . implode( ",", array_fill( 0, count( $ex ), "%d" ) ) . ")
              GROUP BY p.ID, p.post_title, p.post_type
              ORDER BY p.post_title ASC",
-            array_merge( [ Index_Builder::table(), $wpdb->prefix . "jnk_linkweave_links" ], $types )
+            array_merge( [ Index_Builder::table(), $wpdb->prefix . "jnk_linkweave_links" ], $types, $ex )
         ) );
         foreach ( (array) $rows as $row ) {
             $row->post_id = (int) $row->post_id;
@@ -506,15 +507,16 @@ class REST_API {
         global $wpdb;
         $types = self::report_post_types();
         $in    = implode( ",", array_fill( 0, count( $types ), "%s" ) );
+        $ex    = Woo_Pages::not_in_ids();
         $rows  = $wpdb->get_results( $wpdb->prepare(
             // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() list built from %s placeholders.
             "SELECT p.ID AS post_id, p.post_title, COUNT(l.id) AS inbound
              FROM {$wpdb->posts} p
              LEFT JOIN %i l ON l.target_post_id = p.ID
-             WHERE p.post_status = 'publish' AND p.post_type IN ($in)" . Woo_Pages::sql_exclude( "p.ID" ) . "
+             WHERE p.post_status = 'publish' AND p.post_type IN ($in) AND p.ID NOT IN (" . implode( ",", array_fill( 0, count( $ex ), "%d" ) ) . ")
              GROUP BY p.ID, p.post_title
              ORDER BY inbound DESC, p.post_title ASC",
-            array_merge( [ $wpdb->prefix . "jnk_linkweave_links" ], $types )
+            array_merge( [ $wpdb->prefix . "jnk_linkweave_links" ], $types, $ex )
         ) );
         return new \WP_REST_Response( [ "counts" => self::with_post_links( $rows ?: [] ) ] );
     }

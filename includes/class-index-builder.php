@@ -122,16 +122,17 @@ class Index_Builder {
         return array_values( array_unique( array_filter( array_map( "sanitize_key", $types ) ) ) );
     }
 
-    /** " AND {column} IN ('post','page',...)" for the indexed types, or "" when there are none. */
-    public static function sql_types( string $column ): string {
-        global $wpdb;
+    /**
+     * Prepared-query args for the indexed-types filter, written as
+     * " AND ( 1 = %d OR <column> IN (%s,...) )" with count( $args ) - 1 %s
+     * placeholders. The first arg is 1 when no type is set (every type passes,
+     * as no filter at all), then the types; the list is never empty.
+     *
+     * @return array<int, int|string>
+     */
+    public static function type_filter(): array {
         $types = self::indexed_types();
-        if ( ! $types ) {
-            return "";
-        }
-        $in = implode( ",", array_fill( 0, count( $types ), "%s" ) );
-        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() list built from %s placeholders; column is a code constant.
-        return " AND " . $column . " IN (" . $wpdb->prepare( $in, $types ) . ")";
+        return $types ? array_merge( [ 0 ], $types ) : [ 1, "" ];
     }
 
     /**

@@ -569,12 +569,12 @@ class Suggestion_Engine {
     private function fetch_candidates( int $exclude_id, string $post_type = "" ): array {
         global $wpdb;
         $table = Index_Builder::table();
+        $tf    = Index_Builder::type_filter();
         $rows  = $wpdb->get_results(
             $wpdb->prepare(
                 // Only types indexed right now: products stay out once WooCommerce is off.
-                "SELECT post_id, `vector`, vector_norm, word_count FROM %i WHERE post_id != %d" . Index_Builder::sql_types( "post_type" ),
-                $table,
-                $exclude_id
+                "SELECT post_id, `vector`, vector_norm, word_count FROM %i WHERE post_id != %d AND ( 1 = %d OR post_type IN (" . implode( ",", array_fill( 0, count( $tf ) - 1, "%s" ) ) . ") )",
+                array_merge( [ $table, $exclude_id ], $tf )
             ),
             ARRAY_A
         );

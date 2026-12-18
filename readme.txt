@@ -2,9 +2,9 @@
 Contributors: suresh1986
 Tags: internal links, internal linking, broken links, orphan pages, seo
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.29.0
+Stable tag: 1.30.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,7 +39,7 @@ It's built for the people who actually maintain content at scale: bloggers, SEO 
 
 = Get Pro =
 
-Pro is a flat license — **from $29/year** for 3 sites (or a one-time lifetime option), with no per-suggestion metering ever. Cancel any time and the free tier keeps working forever. See [pricing](https://jnkplugins.com/jnk-linkweave/pricing.php?utm_source=wporg&utm_medium=readme&utm_campaign=listing). Pro adds:
+Pro is a flat yearly license, from 3 sites up (or a one-time lifetime option), with no per-suggestion metering ever. Cancel any time and the free tier keeps working forever. See [pricing](https://jnkplugins.com/jnk-linkweave/pricing.php?utm_source=wporg&utm_medium=readme&utm_campaign=listing). Pro adds:
 
 * **AI re-ranking (BYOK)** — sharpen suggestion order with your own OpenAI or Anthropic key.
 * **Google Search Console targeting** — import your GSC Queries export to steer links toward pages that already earn search clicks.
@@ -56,13 +56,13 @@ Pro is a flat license — **from $29/year** for 3 sites (or a one-time lifetime 
 * **Rules 2.0**: other words for the same link, limit a rule to post types or categories, rel="sponsored", a per-post "no auto-links" switch, CSV import and export.
 * **AI assistants that fix links**: your assistant adds links, fixes broken links and manages auto-link rules, showing each change first. Every change can be undone.
 
-Bundle JnK Linkweave with Trinity Forms or EntryVault for ~20% off, or take all three for ~25% off — one checkout, one renewal, a license key per plugin.
+All Access gets you JnK Linkweave, Trinity Forms and EntryVault for less than buying them one by one — one checkout, one renewal, a license key per plugin.
 
 = Why JnK Linkweave instead of credit-metered tools like Link Whisper? =
 
 * **No per-suggestion meter.** Tools like Link Whisper meter AI suggestions with credits; when the credits run out you buy more. JnK Linkweave's suggestions are unlimited because they're computed on your own server.
 * **Your content stays put.** Credit-metered tools send your post content to their servers for scoring. Linkweave ranks everything locally in PHP — no content ever leaves your site.
-* **Flat pricing, with a lifetime option.** Instead of a yearly credit plan, Pro is a flat license from $29/year, and every tier has a one-time lifetime option (about three years of the annual price). The free tier stays free.
+* **Flat pricing, with a lifetime option.** Instead of a yearly credit plan, Pro is a flat yearly license, and every tier has a one-time lifetime option. The free tier stays free.
 * **The free tier is a real product**, not a locked demo — unlimited rules, orphan/inbound/broken reports, and editor suggestions with no submission caps.
 
 = Privacy =
@@ -73,7 +73,8 @@ In JnK Linkweave's free build, relevance scoring runs entirely in PHP on your se
 
 This plugin does not send your content or data to any third-party service.
 
-The zip from jnkplugins.com checks our license server for updates: once or twice a day it sends your site address, its license key and the installed version to our license server on jnkplugins.com so WordPress can offer the update, and the update itself downloads from there. No post content is sent. Terms: https://jnkplugins.com/terms.php · Privacy: https://jnkplugins.com/privacy.php
+The zip from jnkplugins.com checks our licence and update server on
+jnkplugins.com (run by JnK Plugins): once or twice a day it sends your site address, its licence key, the plugin name and the installed version so WordPress can offer the update, and the update itself downloads from there. Activating a licence key also sends your WordPress and PHP versions. If you deactivate the plugin and choose to send the short feedback form, your answer, site address and licence key are sent too. No post content is sent. Terms: https://jnkplugins.com/terms.php · Privacy: https://jnkplugins.com/privacy.php
 
 Apart from that:
 
@@ -102,7 +103,7 @@ Yes — JnK Linkweave is one of three JnK Plugins:
 * [EntryVault](https://jnkplugins.com/entryvault/?utm_source=wporg&utm_medium=readme&utm_campaign=cross-sell) — Kanban CRM for form submissions.
 * [JnK Linkweave](https://jnkplugins.com/jnk-linkweave/?utm_source=wporg&utm_medium=readme&utm_campaign=cross-sell) — server-side internal linking suggestions.
 
-Buy any two at ~20% off or all three at ~25% off — one checkout, one renewal, a separate license key per plugin. See [the bundle pricing](https://license.jnkplugins.com/bundles?utm_source=wporg&utm_medium=readme&utm_campaign=cross-sell).
+All Access gets you all three for less than buying them one by one — one checkout, one renewal, a separate license key per plugin. See [the bundle pricing](https://license.jnkplugins.com/bundles?utm_source=wporg&utm_medium=readme&utm_campaign=cross-sell).
 
 = Does this send my content to an AI service? =
 
@@ -169,6 +170,11 @@ alongside its build output, so no external download is needed to read or rebuild
 Running that regenerates the build output from the source. No other build step is required.
 
 == Changelog ==
+
+= 1.30.0 =
+* New: Linkweave > Feedback (also linked from the top bar, next to Help) sends us a bug report, idea or question from your dashboard, through your site's own email, with your reply-to address filled in. You can choose to include basic site info (WordPress, PHP and Linkweave versions, theme, site URL). The "missing tables" notice and Site Health now point there instead of our contact page.
+* Fixed: Plugin Check 2.x compatibility; tested with WordPress 7.2. Nothing else changes.
+* Fixed: the optional feedback box shown when you deactivate now says that your license key, if you entered one, is sent with your answer. The readme already said so.
 
 = 1.29.0 =
 * Changed: Settings has a menu on the left, grouped into Suggestions, On your site and Site, and shows one section at a time instead of one long page. A "Find a setting" box filters the menu, and the screen remembers the section you were on. The Save button stays in view.

@@ -50,6 +50,17 @@ final class Woo_Pages {
     }
 
     /**
+     * The excluded ids for a "<column> NOT IN (%d,...)" clause written with
+     * $wpdb->prepare() placeholders. Always starts with 0 (no post has id 0),
+     * so the list is never empty and the clause is always valid SQL.
+     *
+     * @return int[]
+     */
+    public static function not_in_ids(): array {
+        return array_merge( [ 0 ], self::excluded_ids() );
+    }
+
+    /**
      * " AND <column> NOT IN (...)" for a report query, or "" when nothing is
      * excluded. The list is integers only, so it is safe inside the SQL.
      */
