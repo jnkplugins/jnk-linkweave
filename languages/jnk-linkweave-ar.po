@@ -2939,3 +2939,7 @@ msgstr "بنيته بالفعل؟ احفظ هذه المقالة، ثم حدّث
 
 #~ msgid "This post is too short to index, so it has no suggestions yet. It has %1$d indexable words and the minimum is %2$d — that is counted after common words like \"the\" and \"a\" are removed, so it is roughly half the visible word count."
 #~ msgstr "هذه المقالة أقصر من أن تُفهرس، لذا لا توجد لها اقتراحات بعد. فيها %1$d كلمة قابلة للفهرسة والحد الأدنى %2$d — يُحتسب ذلك بعد حذف الكلمات الشائعة مثل \"في\" و\"من\"، لذا فهو تقريبًا نصف عدد الكلمات الظاهرة."
+
+#: pro/licensorpro-client/licensorpro-client.php:1465
+msgid "Write a review"
+msgstr "اكتب مراجعة"

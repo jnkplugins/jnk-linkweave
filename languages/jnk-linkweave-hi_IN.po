@@ -2858,3 +2858,7 @@ msgstr "पहले ही बना लिया? यह पोस्ट स�
 
 #~ msgid "The kinds of content Linkweave reads and suggests links to. Posts and Pages by default. Changes take effect straight away; adding a type reads those posts in the background."
 #~ msgstr "वे सामग्री प्रकार जिन्हें Linkweave पढ़ता है और जिनके लिए लिंक सुझाता है। डिफ़ॉल्ट रूप से पोस्ट और पेज। बदलाव तुरंत लागू होते हैं; कोई प्रकार जोड़ने पर उसकी पोस्ट बैकग्राउंड में पढ़ी जाती हैं।"
+
+#: pro/licensorpro-client/licensorpro-client.php:1465
+msgid "Write a review"
+msgstr "समीक्षा लिखें"

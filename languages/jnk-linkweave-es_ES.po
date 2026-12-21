@@ -2951,3 +2951,7 @@ msgstr "¿Ya lo creaste? Guarda esta entrada y luego actualiza."
 
 #~ msgid "Suggest links between the sites on your license, right in the editor."
 #~ msgstr "Sugiere enlaces entre los sitios de tu licencia, directamente en el editor."
+
+#: pro/licensorpro-client/licensorpro-client.php:1465
+msgid "Write a review"
+msgstr "Escribir una reseña"

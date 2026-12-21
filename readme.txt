@@ -4,7 +4,7 @@ Tags: internal links, internal linking, broken links, orphan pages, seo
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.30.0
+Stable tag: 1.31.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -170,6 +170,10 @@ alongside its build output, so no external download is needed to read or rebuild
 Running that regenerates the build output from the source. No other build step is required.
 
 == Changelog ==
+
+= 1.31.0 =
+* New: a "Write a review" link under the plugin on the Plugins screen, when the store you got it from takes reviews.
+* Changed: the store can switch off the optional question shown when you deactivate the plugin.
 
 = 1.30.0 =
 * New: Linkweave > Feedback (also linked from the top bar, next to Help) sends us a bug report, idea or question from your dashboard, through your site's own email, with your reply-to address filled in. You can choose to include basic site info (WordPress, PHP and Linkweave versions, theme, site URL). The "missing tables" notice and Site Health now point there instead of our contact page.

@@ -2930,3 +2930,7 @@ msgstr "이미 만드셨나요? 이 글을 저장한 다음 새로 고치세요.
 
 #~ msgid "Suggest links between the sites on your license, right in the editor."
 #~ msgstr "라이선스에 등록된 사이트끼리 링크를 편집기에서 바로 제안합니다."
+
+#: pro/licensorpro-client/licensorpro-client.php:1465
+msgid "Write a review"
+msgstr "리뷰 작성"
