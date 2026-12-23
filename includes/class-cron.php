@@ -34,6 +34,7 @@ class Cron {
         // and Inbound Counts follow a save without a full rebuild.
         add_action( Index_Builder::REINDEX_HOOK, [ __CLASS__, "refresh_links_for_post" ], 15, 1 );
         add_action( self::LINKS_HOOK, [ __CLASS__, "refresh_links_for_post" ], 10, 1 );
+        add_action( self::CHECK_NEW_HOOK, [ __CLASS__, "run_queued_new_links_check" ], 10, 1 );
         add_action( self::GRAPH_HOOK, [ __CLASS__, "rebuild_links_graph" ], 10, 0 );
         add_action( "admin_init", [ __CLASS__, "maybe_upgrade_links_format" ], 25 );
         add_action( "wp_trash_post", [ __CLASS__, "forget_post_links" ] );
@@ -588,15 +589,43 @@ class Cron {
     /** The answer's status code; 0 when nothing answered. */
     private static function http_code( string $url ): int {
         self::$last_final_url = "";
-        $args = [ "timeout" => 10, "redirection" => 3 ];
-        $resp = wp_remote_head( $url, $args );
-        $code = is_wp_error( $resp ) ? 0 : (int) wp_remote_retrieve_response_code( $resp );
-        if ( 0 === $code || $code >= 500 || in_array( $code, [ 401, 403, 405, 429 ], true ) ) {
-            $resp = wp_remote_get( $url, [ "timeout" => 15, "redirection" => 3, "limit_response_size" => 8192 ] );
+        // wp_safe_remote_*: no request to a private or local address, and none
+        // through a redirect to one. The site's own host is the exception, so a
+        // site on 127.0.0.1, localhost or a private IP still checks its own links.
+        add_filter( "http_request_host_is_external", [ __CLASS__, "allow_own_host" ], 10, 2 );
+        try {
+            $args = [ "timeout" => 10, "redirection" => 3 ];
+            $resp = wp_safe_remote_head( $url, $args );
             $code = is_wp_error( $resp ) ? 0 : (int) wp_remote_retrieve_response_code( $resp );
+            if ( 0 === $code || $code >= 500 || in_array( $code, [ 401, 403, 405, 429 ], true ) ) {
+                $resp = wp_safe_remote_get( $url, [ "timeout" => 15, "redirection" => 3, "limit_response_size" => 8192 ] );
+                $code = is_wp_error( $resp ) ? 0 : (int) wp_remote_retrieve_response_code( $resp );
+            }
+        } finally {
+            remove_filter( "http_request_host_is_external", [ __CLASS__, "allow_own_host" ], 10 );
         }
         self::$last_final_url = self::final_url( $resp );
         return $code;
+    }
+
+    /**
+     * http_request_host_is_external, only while the link check asks: the site's
+     * own host (home or WordPress address) may be a local or private address.
+     *
+     * @param bool   $external What WordPress decided.
+     * @param string $host     The host asked.
+     */
+    public static function allow_own_host( $external, $host ): bool {
+        if ( $external ) {
+            return true;
+        }
+        $host = strtolower( (string) $host );
+        foreach ( [ home_url( "/" ), site_url( "/" ) ] as $own ) {
+            if ( "" !== $host && strtolower( (string) wp_parse_url( $own, PHP_URL_HOST ) ) === $host ) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** The address a followed redirect landed on, "" when there was none. */
@@ -766,6 +795,7 @@ class Cron {
             $state = [ "started_at" => time(), "self_fail" => 0 ];
         }
         $broken = 0;
+        self::$checks_this_request += count( $rows );
         foreach ( $rows as $row ) {
             self::$last_final_url = null;
             $status = self::scan_verdict( $row, $state );
@@ -784,6 +814,74 @@ class Cron {
         }
         self::bump_graph_version();
         return $broken;
+    }
+
+    /** Background job: check the never-checked links of one post (an Undo left them). */
+    public const CHECK_NEW_HOOK = "jnk_linkweave_check_new_links";
+
+    /** How many links one request asks at most before the rest go to the background. */
+    public const CHECKS_PER_REQUEST = 25;
+
+    /** Links asked so far in this request by check_new_links_for_post(). */
+    private static int $checks_this_request = 0;
+
+    /**
+     * Check a post's never-checked links in this request while the request's
+     * budget lasts (CHECKS_PER_REQUEST links in all, however many posts), and
+     * queue the rest as a background job. An Undo across 40 posts asked up to
+     * 25 links in each, a thousand requests before the screen answered.
+     *
+     * @return int Links of this post still waiting for their check (0 = all done now).
+     */
+    public static function check_new_links_soon( int $post_id ): int {
+        $left = self::CHECKS_PER_REQUEST - self::$checks_this_request;
+        if ( $left > 0 ) {
+            self::check_new_links_for_post( $post_id, min( 25, $left ) );
+        }
+        $waiting = self::unchecked_links( $post_id );
+        if ( $waiting > 0 ) {
+            self::queue_new_links_check( $post_id );
+        }
+        return $waiting;
+    }
+
+    /** How many links of a post have never been checked. */
+    public static function unchecked_links( int $post_id ): int {
+        global $wpdb;
+        return (int) $wpdb->get_var( $wpdb->prepare(
+            "SELECT COUNT(*) FROM %i WHERE source_post_id = %d AND last_checked IS NULL",
+            $wpdb->prefix . "jnk_linkweave_links",
+            $post_id
+        ) );
+    }
+
+    /** Queue CHECK_NEW_HOOK for a post, once. */
+    public static function queue_new_links_check( int $post_id ): void {
+        if ( $post_id <= 0 ) {
+            return;
+        }
+        if ( function_exists( "as_enqueue_async_action" ) ) {
+            if ( function_exists( "as_has_scheduled_action" ) && as_has_scheduled_action( self::CHECK_NEW_HOOK, [ $post_id ], "jnk-linkweave" ) ) {
+                return;
+            }
+            as_enqueue_async_action( self::CHECK_NEW_HOOK, [ $post_id ], "jnk-linkweave" );
+            return;
+        }
+        if ( ! wp_next_scheduled( self::CHECK_NEW_HOOK, [ $post_id ] ) ) {
+            wp_schedule_single_event( time() + 5, self::CHECK_NEW_HOOK, [ $post_id ] );
+        }
+    }
+
+    /** The queued job: up to 25 links, then queue itself again for the rest. */
+    public static function run_queued_new_links_check( $post_id ): void {
+        $post_id = (int) $post_id;
+        if ( $post_id <= 0 || ! get_post( $post_id ) ) {
+            return;
+        }
+        self::check_new_links_for_post( $post_id );
+        if ( self::unchecked_links( $post_id ) > 0 ) {
+            self::queue_new_links_check( $post_id );
+        }
     }
 
     public const LINKS_HOOK = "jnk_linkweave_refresh_post_links";

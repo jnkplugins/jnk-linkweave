@@ -4,7 +4,7 @@ Tags: internal links, internal linking, broken links, orphan pages, seo
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.32.0
+Stable tag: 1.32.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,7 +74,7 @@ In JnK Linkweave's free build, relevance scoring runs entirely in PHP on your se
 This plugin does not send your content or data to any third-party service.
 
 The zip from jnkplugins.com checks our licence and update server on
-jnkplugins.com (run by JnK Plugins): once or twice a day it sends your site address, its licence key, the plugin name and the installed version so WordPress can offer the update, and the update itself downloads from there. Activating a licence key also sends your WordPress and PHP versions. If you deactivate the plugin and choose to send the short feedback form, your answer, site address and licence key are sent too. No post content is sent. Terms: https://jnkplugins.com/terms.php · Privacy: https://jnkplugins.com/privacy.php
+jnkplugins.com (run by JnK Plugins): once or twice a day it sends your site address, its licence key, the plugin name and the installed version so WordPress can offer the update, and the update itself downloads from there. When you activate a licence key, and in the daily licence check after that, it also sends your WordPress and PHP versions. Deactivating a key sends only the key and your site address. If you deactivate the plugin and choose to send the short feedback form, your answer, site address and licence key are sent too. No post content is sent. Terms: https://jnkplugins.com/terms.php · Privacy: https://jnkplugins.com/privacy.php
 
 Apart from that:
 
@@ -170,6 +170,10 @@ alongside its build output, so no external download is needed to read or rebuild
 Running that regenerates the build output from the source. No other build step is required.
 
 == Changelog ==
+
+= 1.32.1 =
+* Changed: the broken-link check uses WordPress's safe request functions, so a link or a redirect can no longer make your site call a private or local address. Your own site is still checked, also on a local or private address.
+* Changed: the readme says exactly what the licence check sends: your WordPress and PHP versions go with activation and with the daily check; deactivating sends only the key and your site address.
 
 = 1.32.0 =
 * Fixed: a suggestion you just inserted now shows "Link added" in the editor sidebar (block editor and Classic editor), instead of staying on offer until you save.
