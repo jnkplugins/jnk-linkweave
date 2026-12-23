@@ -2,7 +2,11 @@ import { Button } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 import strength from './strength';
 
-export default function SuggestionItem( { suggestion, onInsert } ) {
+export default function SuggestionItem( {
+	suggestion,
+	onInsert,
+	used = false,
+} ) {
 	const label = sprintf(
 		/* translators: 1: plain-language strength, 2: raw relevance score. */
 		__(
@@ -14,7 +18,11 @@ export default function SuggestionItem( { suggestion, onInsert } ) {
 	);
 
 	return (
-		<li className="jnk-linkweave-suggestion">
+		<li
+			className={
+				'jnk-linkweave-suggestion' + ( used ? ' is-used' : '' )
+			}
+		>
 			<div className="jnk-linkweave-suggestion__title">
 				<a
 					href={ suggestion.url }
@@ -46,12 +54,17 @@ export default function SuggestionItem( { suggestion, onInsert } ) {
 						) }
 					</p>
 				) }
+			{ /* Marked at once: the list used to keep offering a link that
+			     was just inserted until the post was saved (QA 23 Dec 2026). */ }
 			<Button
 				variant="secondary"
 				size="small"
+				disabled={ used }
 				onClick={ () => onInsert( suggestion ) }
 			>
-				{ __( 'Insert link', 'jnk-linkweave' ) }
+				{ used
+					? __( 'Link added', 'jnk-linkweave' )
+					: __( 'Insert link', 'jnk-linkweave' ) }
 			</Button>
 		</li>
 	);

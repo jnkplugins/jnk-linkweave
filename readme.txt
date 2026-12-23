@@ -4,7 +4,7 @@ Tags: internal links, internal linking, broken links, orphan pages, seo
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.31.0
+Stable tag: 1.32.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -170,6 +170,9 @@ alongside its build output, so no external download is needed to read or rebuild
 Running that regenerates the build output from the source. No other build step is required.
 
 == Changelog ==
+
+= 1.32.0 =
+* Fixed: a suggestion you just inserted now shows "Link added" in the editor sidebar (block editor and Classic editor), instead of staying on offer until you save.
 
 = 1.31.0 =
 * New: a "Write a review" link under the plugin on the Plugins screen, when the store you got it from takes reviews.

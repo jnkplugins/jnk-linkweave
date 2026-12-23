@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: JnK Linkweave 1.9.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/jnk-linkweave\n"
-"POT-Creation-Date: 2026-11-19T20:04:00+00:00\n"
+"POT-Creation-Date: 2026-12-23T17:05:54+00:00\n"
 "PO-Revision-Date: 2026-10-10 16:38+0000\n"
 "Last-Translator: JnK Plugins\n"
 "Language-Team: Spanish (Spain)\n"
@@ -15,547 +15,554 @@ msgstr ""
 "X-Domain: jnk-linkweave\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
-#: pro/licensorpro-client/licensorpro-client.php:761
+#: pro/licensorpro-client/licensorpro-client.php:775
 msgid "Manage license"
 msgstr "Gestionar licencia"
 
-#: pro/licensorpro-client/licensorpro-client.php:764
-#: admin/class-admin.php:337
+#: pro/licensorpro-client/licensorpro-client.php:778
+#: admin/class-admin.php:353
 msgid "Renew license"
 msgstr "Renovar licencia"
 
-#: pro/licensorpro-client/licensorpro-client.php:765
-#: admin/class-admin.php:336
+#: pro/licensorpro-client/licensorpro-client.php:779
+#: admin/class-admin.php:352
 msgid "Activate license"
 msgstr "Activar licencia"
 
 #. translators: %s: plugin name
-#: pro/licensorpro-client/licensorpro-client.php:802
+#: pro/licensorpro-client/licensorpro-client.php:816
 #, php-format
 msgid "<strong>%s Pro is on.</strong> Thank you! Every Pro tool is switched on for this site, and updates come to your dashboard."
 msgstr "<strong>%s Pro está activado.</strong> ¡Gracias! Todas las herramientas Pro están activadas en este sitio y las actualizaciones llegan a tu escritorio."
 
 #. translators: %s: plugin name
-#: pro/licensorpro-client/licensorpro-client.php:851
+#: pro/licensorpro-client/licensorpro-client.php:864
 #, php-format
 msgid "<strong>%s Pro is installed, but no Pro license is active on this site.</strong> Enter your license key to switch on the Pro tools."
 msgstr "<strong>%s Pro está instalado, pero no hay ninguna licencia Pro activa en este sitio.</strong> Introduce tu clave de licencia para activar las herramientas Pro."
 
-#: pro/licensorpro-client/licensorpro-client.php:857
+#: pro/licensorpro-client/licensorpro-client.php:870
 msgid "Enter license key"
 msgstr "Introducir clave de licencia"
 
-#: pro/licensorpro-client/licensorpro-client.php:860
+#: pro/licensorpro-client/licensorpro-client.php:873
 msgid "Find your key in your account"
 msgstr "Busca tu clave en tu cuenta"
 
-#: pro/licensorpro-client/licensorpro-client.php:886
+#: pro/licensorpro-client/licensorpro-client.php:898
 msgid "Renew your license"
 msgstr "Renueva tu licencia"
 
 #. translators: 1: plugin name, 2: expiry date, 3: lock date, 4: days left
-#: pro/licensorpro-client/licensorpro-client.php:892
+#: pro/licensorpro-client/licensorpro-client.php:904
 #, php-format
 msgid "<strong>Your %1$s Pro license expired on %2$s.</strong> Pro keeps working as normal until %3$s (%4$d days left). Updates, including security fixes, and email support have stopped. After %3$s, everything you already set up keeps working and your visitors won't notice a thing, but the Pro tools in your dashboard will lock."
 msgstr "<strong>Tu licencia de %1$s Pro caducó el %2$s.</strong> Pro sigue funcionando con normalidad hasta el %3$s (quedan %4$d días). Las actualizaciones, incluidas las de seguridad, y el soporte por correo se han detenido. Después del %3$s, todo lo que ya configuraste sigue funcionando y tus visitantes no notarán nada, pero las herramientas Pro de tu escritorio se bloquearán."
 
 #. translators: 1: plugin name, 2: expiry date
-#: pro/licensorpro-client/licensorpro-client.php:902
+#: pro/licensorpro-client/licensorpro-client.php:914
 #, php-format
 msgid "<strong>%1$s Pro tools are locked because your license expired on %2$s.</strong> Your site, and everything visitors see, still works. Renew to unlock the Pro tools and get updates, including security fixes, again."
 msgstr "<strong>Las herramientas de %1$s Pro están bloqueadas porque tu licencia caducó el %2$s.</strong> Tu sitio, y todo lo que ven los visitantes, sigue funcionando. Renueva para desbloquear las herramientas Pro y volver a recibir actualizaciones, incluidas las de seguridad."
 
 #. translators: %s: plugin name
-#: pro/licensorpro-client/licensorpro-client.php:910
+#: pro/licensorpro-client/licensorpro-client.php:922
 #, php-format
 msgid "<strong>This site is no longer activated on your %s Pro license.</strong> The Pro tools in your dashboard are locked until you activate it again. Everything visitors see keeps working."
 msgstr "<strong>Este sitio ya no está activado en tu licencia de %s Pro.</strong> Las herramientas Pro de tu escritorio están bloqueadas hasta que lo vuelvas a activar. Todo lo que ven los visitantes sigue funcionando."
 
 #. translators: %s: plugin name
-#: pro/licensorpro-client/licensorpro-client.php:917
+#: pro/licensorpro-client/licensorpro-client.php:929
 #, php-format
 msgid "<strong>Your %s Pro license is no longer active.</strong> It was refunded or cancelled, so the Pro tools in your dashboard are locked and updates have stopped. Everything visitors see keeps working."
 msgstr "<strong>Tu licencia de %s Pro ya no está activa.</strong> Se reembolsó o se canceló, así que las herramientas Pro de tu escritorio están bloqueadas y las actualizaciones se han detenido. Todo lo que ven los visitantes sigue funcionando."
 
 #. translators: %s: plugin name
-#: pro/licensorpro-client/licensorpro-client.php:926
+#: pro/licensorpro-client/licensorpro-client.php:938
 #, php-format
 msgid "Your %s Pro license is no longer active on this site."
 msgstr "Tu licencia Pro de %s ya no está activa en este sitio."
 
-#: pro/licensorpro-client/licensorpro-client.php:1072
+#: pro/licensorpro-client/licensorpro-client.php:1086
 msgid "Please enter a license key."
 msgstr "Introduce una clave de licencia."
 
-#: pro/licensorpro-client/licensorpro-client.php:1087
-#: pro/licensorpro-client/licensorpro-client.php:1147
+#: pro/licensorpro-client/licensorpro-client.php:1101
+#: pro/licensorpro-client/licensorpro-client.php:1161
 msgid "License response failed signature verification."
 msgstr "La respuesta de la licencia no ha superado la verificación de la firma."
 
-#: pro/licensorpro-client/licensorpro-client.php:1129
+#: pro/licensorpro-client/licensorpro-client.php:1143
 msgid "No license key set."
 msgstr "No hay ninguna clave de licencia."
 
-#: pro/licensorpro-client/licensorpro-client.php:1284
+#: pro/licensorpro-client/licensorpro-client.php:1298
 msgid "Only deactivating temporarily"
 msgstr "Solo lo desactivo temporalmente"
 
-#: pro/licensorpro-client/licensorpro-client.php:1285
+#: pro/licensorpro-client/licensorpro-client.php:1299
 msgid "I could not work out how to use it"
 msgstr "No supe cómo usarlo"
 
-#: pro/licensorpro-client/licensorpro-client.php:1286
+#: pro/licensorpro-client/licensorpro-client.php:1300
 msgid "It is missing a feature I need"
 msgstr "Le falta una función que necesito"
 
-#: pro/licensorpro-client/licensorpro-client.php:1287
+#: pro/licensorpro-client/licensorpro-client.php:1301
 msgid "It did not work"
 msgstr "No funcionó"
 
-#: pro/licensorpro-client/licensorpro-client.php:1288
+#: pro/licensorpro-client/licensorpro-client.php:1302
 msgid "It broke something on my site"
 msgstr "Rompió algo en mi sitio"
 
-#: pro/licensorpro-client/licensorpro-client.php:1289
+#: pro/licensorpro-client/licensorpro-client.php:1303
 msgid "I found a better plugin"
 msgstr "Encontré un plugin mejor"
 
-#: pro/licensorpro-client/licensorpro-client.php:1290
+#: pro/licensorpro-client/licensorpro-client.php:1304
 msgid "I no longer need it"
 msgstr "Ya no lo necesito"
 
-#: pro/licensorpro-client/licensorpro-client.php:1291
+#: pro/licensorpro-client/licensorpro-client.php:1305
 msgid "Something else"
 msgstr "Otro motivo"
 
 #. translators: %s: plugin name.
-#: pro/licensorpro-client/licensorpro-client.php:1318
+#: pro/licensorpro-client/licensorpro-client.php:1332
 #, php-format
 msgid "Before you turn %s off"
 msgstr "Antes de desactivar %s"
 
-#: pro/licensorpro-client/licensorpro-client.php:1322
+#: pro/licensorpro-client/licensorpro-client.php:1336
 msgid "If you have a moment, what went wrong? It is the only way we hear about it."
 msgstr "Si tienes un momento, ¿qué ha fallado? Es la única forma de que nos enteremos."
 
-#: pro/licensorpro-client/licensorpro-client.php:1333
+#: pro/licensorpro-client/licensorpro-client.php:1347
 msgid "Anything else? (optional)"
 msgstr "¿Algo más? (opcional)"
 
-#: pro/licensorpro-client/licensorpro-client.php:1335
+#: pro/licensorpro-client/licensorpro-client.php:1349
 msgid "Sends your answer, the plugin version, your site address and, if you entered one, your license key. Nothing from your site content is sent."
 msgstr "Envía tu respuesta, la versión del plugin, la dirección de tu sitio y, si introdujiste una, tu clave de licencia. No se envía nada del contenido de tu sitio."
 
-#: pro/licensorpro-client/licensorpro-client.php:1339
+#: pro/licensorpro-client/licensorpro-client.php:1353
 msgid "Send and deactivate"
 msgstr "Enviar y desactivar"
 
-#: pro/licensorpro-client/licensorpro-client.php:1342
+#: pro/licensorpro-client/licensorpro-client.php:1356
 msgid "Skip and deactivate"
 msgstr "Omitir y desactivar"
 
-#: pro/licensorpro-client/licensorpro-client.php:1345
+#: pro/licensorpro-client/licensorpro-client.php:1359
 #: admin/assets/js/admin.js:533
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: pro/licensorpro-client/licensorpro-client.php:1476
-#: pro/licensorpro-client/licensorpro-client.php:1492
+#: pro/licensorpro-client/licensorpro-client.php:1465
+msgid "Write a review"
+msgstr "Escribir una reseña"
+
+#: pro/licensorpro-client/licensorpro-client.php:1527
 msgid "API URL not configured."
 msgstr "La URL de la API no está configurada."
 
-#: pro/licensorpro-client/licensorpro-client.php:1511
+#: pro/licensorpro-client/licensorpro-client.php:1549
 msgid "Unexpected response from license server."
 msgstr "Respuesta inesperada del servidor de licencias."
 
+#. translators: %s: a span of time, e.g. "3 days"
 #. translators: %s: human-readable time difference, e.g. "3 months".
-#: pro/licensorpro-client/licensorpro-client.php:1898
+#: pro/licensorpro-client/licensorpro-client.php:1937
 #: includes/class-dates.php:38
 #, php-format
 msgid "in %s"
 msgstr "dentro de %s"
 
+#. translators: %s: a span of time, e.g. "3 days"
 #. translators: %s: human-readable time difference, e.g. "13 days".
-#: pro/licensorpro-client/licensorpro-client.php:1899
+#: pro/licensorpro-client/licensorpro-client.php:1939
 #: includes/class-dates.php:48
 #, php-format
 msgid "%s ago"
 msgstr "hace %s"
 
-#: pro/licensorpro-client/licensorpro-client.php:1915
+#. translators: %s: plugin name
+#: pro/licensorpro-client/licensorpro-client.php:1955
 #, php-format
 msgid "%s License"
 msgstr "Licencia de %s"
 
-#: pro/licensorpro-client/licensorpro-client.php:1925
+#: pro/licensorpro-client/licensorpro-client.php:1965
 msgid "This site was deactivated, so its seat is free for another site. Enter the key again here to switch the Pro tools back on."
 msgstr "Este sitio se desactivó, así que su plaza queda libre para otro sitio. Vuelve a introducir la clave aquí para activar de nuevo las herramientas Pro."
 
-#: pro/licensorpro-client/licensorpro-client.php:1943
-#: pro/licensorpro-client/licensorpro-client.php:2491
+#: pro/licensorpro-client/licensorpro-client.php:1983
+#: pro/licensorpro-client/licensorpro-client.php:2529
 msgid "Enter your license key first."
 msgstr "Primero introduce tu clave de licencia."
 
-#: pro/licensorpro-client/licensorpro-client.php:1944
+#: pro/licensorpro-client/licensorpro-client.php:1984
 msgid "Installing Pro. This takes a few seconds, keep this page open…"
 msgstr "Instalando Pro. Tarda unos segundos, mantén esta página abierta…"
 
-#: pro/licensorpro-client/licensorpro-client.php:1945
+#: pro/licensorpro-client/licensorpro-client.php:1985
 msgid "Reloading to switch on the Pro tools…"
 msgstr "Recargando para activar las herramientas Pro…"
 
-#: pro/licensorpro-client/licensorpro-client.php:1946
+#: pro/licensorpro-client/licensorpro-client.php:1986
 msgid "Reload now"
 msgstr "Recargar ahora"
 
-#: pro/licensorpro-client/licensorpro-client.php:1947
+#: pro/licensorpro-client/licensorpro-client.php:1987
 msgid "Could not reach the licensing server. Check your connection and try again."
 msgstr "No se pudo conectar con el servidor de licencias. Comprueba tu conexión y vuelve a intentarlo."
 
-#: pro/licensorpro-client/licensorpro-client.php:1948
+#: pro/licensorpro-client/licensorpro-client.php:1988
 msgid "Deactivate this license on this site? Premium features switch off here and the seat is freed for another site."
 msgstr "¿Desactivar esta licencia en este sitio? Las funciones premium se apagan aquí y el hueco queda libre para otro sitio."
 
-#: pro/licensorpro-client/licensorpro-client.php:1949
+#: pro/licensorpro-client/licensorpro-client.php:1989
 msgid "Done."
 msgstr "Hecho."
 
-#: pro/licensorpro-client/licensorpro-client.php:1950
+#: pro/licensorpro-client/licensorpro-client.php:1990
 msgid "Deactivated."
 msgstr "Desactivado."
 
-#: pro/licensorpro-client/licensorpro-client.php:1951
+#: pro/licensorpro-client/licensorpro-client.php:1991
 msgid "Checked."
 msgstr "Comprobado."
 
-#: pro/licensorpro-client/licensorpro-client.php:2122
-#: pro/licensorpro-client/licensorpro-client.php:2153
-#: pro/licensorpro-client/licensorpro-client.php:2228
+#: pro/licensorpro-client/licensorpro-client.php:2161
+#: pro/licensorpro-client/licensorpro-client.php:2192
+#: pro/licensorpro-client/licensorpro-client.php:2268
 msgid "License key"
 msgstr "Clave de licencia"
 
-#: pro/licensorpro-client/licensorpro-client.php:2123
+#: pro/licensorpro-client/licensorpro-client.php:2162
 msgid "Type"
 msgstr "Tipo"
 
-#: pro/licensorpro-client/licensorpro-client.php:2125
+#: pro/licensorpro-client/licensorpro-client.php:2164
 msgid "Free license: updates of the free version only. It does not switch on Pro."
 msgstr "Licencia gratuita: solo actualizaciones de la versión gratuita. No activa Pro."
 
-#: pro/licensorpro-client/licensorpro-client.php:2126
+#: pro/licensorpro-client/licensorpro-client.php:2165
 msgid "Free license: updates arrive in your dashboard like any other plugin."
 msgstr "Licencia gratuita: las actualizaciones llegan a tu escritorio como las de cualquier otro plugin."
 
-#: pro/licensorpro-client/licensorpro-client.php:2128
-#: pro/licensorpro-client/licensorpro-client.php:2196
+#: pro/licensorpro-client/licensorpro-client.php:2167
+#: pro/licensorpro-client/licensorpro-client.php:2236
 msgid "Last checked"
 msgstr "Última comprobación"
 
-#: pro/licensorpro-client/licensorpro-client.php:2132
-#: pro/licensorpro-client/licensorpro-client.php:2202
+#: pro/licensorpro-client/licensorpro-client.php:2171
+#: pro/licensorpro-client/licensorpro-client.php:2242
 msgid "Check for updates now"
 msgstr "Buscar actualizaciones ahora"
 
-#: pro/licensorpro-client/licensorpro-client.php:2135
+#: pro/licensorpro-client/licensorpro-client.php:2174
 msgid "Bought Pro?"
 msgstr "¿Compraste Pro?"
 
-#: pro/licensorpro-client/licensorpro-client.php:2136
+#: pro/licensorpro-client/licensorpro-client.php:2175
 msgid "Enter your Pro license key and Pro is installed over this version. Everything you set up stays."
 msgstr "Introduce tu clave de licencia Pro y Pro se instala sobre esta versión. Todo lo que configuraste se mantiene."
 
-#: pro/licensorpro-client/licensorpro-client.php:2138
+#: pro/licensorpro-client/licensorpro-client.php:2177
 msgid "Pro license key"
 msgstr "Clave de licencia Pro"
 
-#: pro/licensorpro-client/licensorpro-client.php:2141
-#: pro/licensorpro-client/licensorpro-client.php:2209
+#: pro/licensorpro-client/licensorpro-client.php:2180
+#: pro/licensorpro-client/licensorpro-client.php:2249
 msgid "Install Pro now"
 msgstr "Instalar Pro ahora"
 
-#: pro/licensorpro-client/licensorpro-client.php:2143
+#: pro/licensorpro-client/licensorpro-client.php:2182
 msgid "Rather do it by hand? Download the Pro zip from your account and upload it over this plugin."
 msgstr "¿Prefieres hacerlo a mano? Descarga el zip de Pro desde tu cuenta y súbelo sobre este plugin."
 
-#: pro/licensorpro-client/licensorpro-client.php:2144
-#: pro/licensorpro-client/licensorpro-client.php:2236
+#: pro/licensorpro-client/licensorpro-client.php:2183
+#: pro/licensorpro-client/licensorpro-client.php:2276
 msgid "Go to your account"
 msgstr "Ir a tu cuenta"
 
-#: pro/licensorpro-client/licensorpro-client.php:2157
+#: pro/licensorpro-client/licensorpro-client.php:2196
 msgid "this site is not activated"
 msgstr "este sitio no está activado"
 
-#: pro/licensorpro-client/licensorpro-client.php:2158
+#: pro/licensorpro-client/licensorpro-client.php:2197
 msgid "this key is for a different plugin"
 msgstr "esta clave es de otro plugin"
 
-#: pro/licensorpro-client/licensorpro-client.php:2159
+#: pro/licensorpro-client/licensorpro-client.php:2198
 msgid "key not recognised"
 msgstr "clave no reconocida"
 
-#: pro/licensorpro-client/licensorpro-client.php:2160
-#: pro/licensorpro-client/licensorpro-client.php:2161
+#: pro/licensorpro-client/licensorpro-client.php:2199
+#: pro/licensorpro-client/licensorpro-client.php:2200
 msgid "revoked"
 msgstr "revocada"
 
-#: pro/licensorpro-client/licensorpro-client.php:2165
+#: pro/licensorpro-client/licensorpro-client.php:2204
 msgid "active"
 msgstr "activa"
 
 #. translators: %s: date the Pro tools lock
-#: pro/licensorpro-client/licensorpro-client.php:2167
+#: pro/licensorpro-client/licensorpro-client.php:2206
 #, php-format
 msgid "expired, Pro tools stay on until %s"
 msgstr "caducada, las herramientas Pro siguen activas hasta el %s"
 
-#: pro/licensorpro-client/licensorpro-client.php:2168
+#: pro/licensorpro-client/licensorpro-client.php:2207
 msgid "expired, Pro tools locked"
 msgstr "caducada, herramientas Pro bloqueadas"
 
-#: pro/licensorpro-client/licensorpro-client.php:2169
+#: pro/licensorpro-client/licensorpro-client.php:2208
 msgid "no longer active (refunded or cancelled)"
 msgstr "ya no está activa (reembolsada o cancelada)"
 
 #. translators: %s: date the Pro tools lock
-#: pro/licensorpro-client/licensorpro-client.php:2173
+#: pro/licensorpro-client/licensorpro-client.php:2212
 #, php-format
 msgid "renewal payment failed, Pro tools stay on until %s"
 msgstr "falló el pago de renovación, las herramientas Pro siguen activas hasta el %s"
 
-#: pro/licensorpro-client/licensorpro-client.php:2175
+#: pro/licensorpro-client/licensorpro-client.php:2214
 #: admin/views/domains.php:63
 #: admin/assets/js/admin.js:472
 #: admin/assets/js/admin.js:993
 msgid "Status"
 msgstr "Estado"
 
-#: pro/licensorpro-client/licensorpro-client.php:2177
+#: pro/licensorpro-client/licensorpro-client.php:2216
 msgid "Renew"
 msgstr "Renovar"
 
-#: pro/licensorpro-client/licensorpro-client.php:2181
+#: pro/licensorpro-client/licensorpro-client.php:2220
 msgid "Offline mode"
 msgstr "Modo sin conexión"
 
-#: pro/licensorpro-client/licensorpro-client.php:2183
+#. translators: %s: date and time
+#: pro/licensorpro-client/licensorpro-client.php:2223
 #, php-format
 msgid "cached license valid until %s"
 msgstr "licencia en caché válida hasta el %s"
 
-#: pro/licensorpro-client/licensorpro-client.php:2188
+#: pro/licensorpro-client/licensorpro-client.php:2228
 msgctxt "update channel"
 msgid "stable"
 msgstr "estable"
 
-#: pro/licensorpro-client/licensorpro-client.php:2189
+#: pro/licensorpro-client/licensorpro-client.php:2229
 msgctxt "update channel"
 msgid "beta"
 msgstr "beta"
 
-#: pro/licensorpro-client/licensorpro-client.php:2190
+#: pro/licensorpro-client/licensorpro-client.php:2230
 msgctxt "update channel"
 msgid "release candidate"
 msgstr "versión candidata"
 
-#: pro/licensorpro-client/licensorpro-client.php:2191
+#: pro/licensorpro-client/licensorpro-client.php:2231
 msgctxt "update channel"
 msgid "development"
 msgstr "desarrollo"
 
-#: pro/licensorpro-client/licensorpro-client.php:2193
+#: pro/licensorpro-client/licensorpro-client.php:2233
 msgid "Update channel"
 msgstr "Canal de actualizaciones"
 
-#: pro/licensorpro-client/licensorpro-client.php:2194
+#: pro/licensorpro-client/licensorpro-client.php:2234
 msgid "Site limit"
 msgstr "Límite de sitios"
 
-#: pro/licensorpro-client/licensorpro-client.php:2194
+#: pro/licensorpro-client/licensorpro-client.php:2234
 msgid "Unlimited"
 msgstr "Ilimitado"
 
-#: pro/licensorpro-client/licensorpro-client.php:2195
+#: pro/licensorpro-client/licensorpro-client.php:2235
 msgid "Expires"
 msgstr "Caduca"
 
-#: pro/licensorpro-client/licensorpro-client.php:2195
+#: pro/licensorpro-client/licensorpro-client.php:2235
 msgid "Never"
 msgstr "Nunca"
 
-#: pro/licensorpro-client/licensorpro-client.php:2200
+#: pro/licensorpro-client/licensorpro-client.php:2240
 msgid "Deactivate this site"
 msgstr "Desactivar este sitio"
 
-#: pro/licensorpro-client/licensorpro-client.php:2207
+#: pro/licensorpro-client/licensorpro-client.php:2247
 msgid "This is the free version, running on your Pro license."
 msgstr "Esta es la versión gratuita, funcionando con tu licencia Pro."
 
-#: pro/licensorpro-client/licensorpro-client.php:2224
+#: pro/licensorpro-client/licensorpro-client.php:2264
 msgid "Have a Pro license key? Enter it here to switch on the Pro tools. It replaces the free license on this site."
 msgstr "¿Tienes una clave de licencia Pro? Introdúcela aquí para activar las herramientas Pro. Sustituye a la licencia gratuita en este sitio."
 
-#: pro/licensorpro-client/licensorpro-client.php:2225
+#: pro/licensorpro-client/licensorpro-client.php:2265
 msgid "Enter your license key to activate this site."
 msgstr "Introduce tu clave de licencia para activar este sitio."
 
-#: pro/licensorpro-client/licensorpro-client.php:2232
+#: pro/licensorpro-client/licensorpro-client.php:2272
 msgid "Activate"
 msgstr "Activar"
 
-#: pro/licensorpro-client/licensorpro-client.php:2235
+#: pro/licensorpro-client/licensorpro-client.php:2275
 msgid "Your key is in your purchase email and in your account."
 msgstr "Tu clave está en el correo de tu compra y en tu cuenta."
 
-#: pro/licensorpro-client/licensorpro-client.php:2243
+#: pro/licensorpro-client/licensorpro-client.php:2283
 msgid "Need a hand?"
 msgstr "¿Necesitas ayuda?"
 
-#: pro/licensorpro-client/licensorpro-client.php:2244
+#: pro/licensorpro-client/licensorpro-client.php:2284
 msgid "Contact support"
 msgstr "Contactar con soporte"
 
-#: pro/licensorpro-client/licensorpro-client.php:2291
+#: pro/licensorpro-client/licensorpro-client.php:2330
 msgid "Only someone who may install plugins on this site can install Pro."
 msgstr "Solo alguien que pueda instalar plugins en este sitio puede instalar Pro."
 
-#: pro/licensorpro-client/licensorpro-client.php:2304
+#: pro/licensorpro-client/licensorpro-client.php:2343
 msgid "That is a free license key, so it keeps this free version updated. Pro needs the key from your purchase email."
 msgstr "Esa es una clave de licencia gratuita, así que mantiene actualizada esta versión gratuita. Pro necesita la clave del correo de tu compra."
 
 #. translators: %s: URL of the customer account
-#: pro/licensorpro-client/licensorpro-client.php:2309
+#: pro/licensorpro-client/licensorpro-client.php:2348
 #, php-format
 msgid "Your key is active. Download the Pro zip from your account (%s) and upload it over this plugin instead."
 msgstr "Tu clave está activa. Descarga el zip de Pro desde tu cuenta (%s) y súbelo sobre este plugin."
 
-#: pro/licensorpro-client/licensorpro-client.php:2313
+#: pro/licensorpro-client/licensorpro-client.php:2352
 msgid "This site does not allow installing plugins from the dashboard."
 msgstr "Este sitio no permite instalar plugins desde el escritorio."
 
-#: pro/licensorpro-client/licensorpro-client.php:2317
+#: pro/licensorpro-client/licensorpro-client.php:2356
 msgid "The Pro download could not be fetched for this key."
 msgstr "No se pudo obtener la descarga de Pro para esta clave."
 
-#: pro/licensorpro-client/licensorpro-client.php:2325
+#: pro/licensorpro-client/licensorpro-client.php:2364
 msgid "This site asks for FTP details to install plugins."
 msgstr "Este sitio pide datos de FTP para instalar plugins."
 
-#: pro/licensorpro-client/licensorpro-client.php:2360
+#: pro/licensorpro-client/licensorpro-client.php:2399
 msgid "Installing Pro did not finish."
 msgstr "La instalación de Pro no terminó."
 
 #. translators: %s: plugin name
-#: pro/licensorpro-client/licensorpro-client.php:2365
+#: pro/licensorpro-client/licensorpro-client.php:2404
 #, php-format
 msgid "%s Pro is installed and your license is active. Reloading…"
 msgstr "%s Pro está instalado y tu licencia está activa. Recargando…"
 
-#: pro/licensorpro-client/licensorpro-client.php:2384
+#: pro/licensorpro-client/licensorpro-client.php:2423
 msgid "License activated."
 msgstr "Licencia activada."
 
-#: pro/licensorpro-client/licensorpro-client.php:2396
+#: pro/licensorpro-client/licensorpro-client.php:2435
 msgid "Site deactivated."
 msgstr "Sitio desactivado."
 
-#: pro/licensorpro-client/licensorpro-client.php:2418
+#: pro/licensorpro-client/licensorpro-client.php:2457
 msgid "License is valid. Update info refreshed."
 msgstr "La licencia es válida. Información de actualizaciones renovada."
 
-#: pro/licensorpro-client/licensorpro-client.php:2452
+#: pro/licensorpro-client/licensorpro-client.php:2490
 msgid "Every seat on this license is in use. Deactivate one of your other sites from your account, then try again."
 msgstr "Todos los sitios de esta licencia están en uso. Desactiva uno de tus otros sitios desde tu cuenta y vuelve a intentarlo."
 
-#: pro/licensorpro-client/licensorpro-client.php:2455
+#: pro/licensorpro-client/licensorpro-client.php:2493
 msgid "This license has expired. Renewing it from your account reactivates this site immediately. Your settings and data are untouched."
 msgstr "Esta licencia ha caducado. Al renovarla desde tu cuenta, este sitio se reactiva al momento. Tus ajustes y datos no se tocan."
 
-#: pro/licensorpro-client/licensorpro-client.php:2457
+#: pro/licensorpro-client/licensorpro-client.php:2495
 msgid "The last renewal payment for this license did not go through, so it is paused. Update your payment details in your account and it switches back on. Your settings and data are untouched."
 msgstr "El último pago de renovación de esta licencia no se completó, así que está en pausa. Actualiza tus datos de pago en tu cuenta y se volverá a activar. Tus ajustes y datos no se tocan."
 
-#: pro/licensorpro-client/licensorpro-client.php:2460
+#: pro/licensorpro-client/licensorpro-client.php:2498
 msgid "This license was cancelled or refunded, so it no longer switches on Pro. If that is a mistake, reply to your purchase email."
 msgstr "Esta licencia se canceló o se reembolsó, así que ya no activa Pro. Si es un error, responde a tu correo de compra."
 
-#: pro/licensorpro-client/licensorpro-client.php:2463
+#: pro/licensorpro-client/licensorpro-client.php:2501
 msgid "That key was not recognised. Check for a missing character, or copy it again from your purchase email."
 msgstr "No reconocemos esa clave. Comprueba que no falte ningún carácter o vuelve a copiarla del correo de tu compra."
 
-#: pro/licensorpro-client/licensorpro-client.php:2465
+#: pro/licensorpro-client/licensorpro-client.php:2503
 msgid "This key is for a different plugin. Each plugin has its own key: use the one from the purchase email for this plugin."
 msgstr "Esta clave es de otro plugin. Cada plugin tiene su propia clave: usa la del correo de compra de este plugin."
 
-#: pro/licensorpro-client/licensorpro-client.php:2468
+#: pro/licensorpro-client/licensorpro-client.php:2506
 msgid "This key has been revoked. If you believe that is a mistake, reply to your purchase email and we will sort it out."
 msgstr "Esta clave se ha revocado. Si crees que es un error, responde al correo de tu compra y lo solucionamos."
 
-#: pro/licensorpro-client/licensorpro-client.php:2470
+#: pro/licensorpro-client/licensorpro-client.php:2508
 msgid "This site is not activated on this license any more. Enter the key again to activate it."
 msgstr "Este sitio ya no está activado con esta licencia. Vuelve a introducir la clave para activarlo."
 
-#: pro/licensorpro-client/licensorpro-client.php:2472
+#: pro/licensorpro-client/licensorpro-client.php:2510
 msgid "That is a free license key. It keeps the free version updated but does not switch on Pro. Enter the Pro key from your purchase email."
 msgstr "Esa es una clave de licencia gratuita. Mantiene actualizada la versión gratuita, pero no activa Pro. Introduce la clave Pro de tu correo de compra."
 
-#: pro/licensorpro-client/licensorpro-client.php:2475
+#: pro/licensorpro-client/licensorpro-client.php:2513
 msgid "This plugin has no free license. Use the key from your purchase email."
 msgstr "Este plugin no tiene licencia gratuita. Usa la clave de tu correo de compra."
 
-#: pro/licensorpro-client/licensorpro-client.php:2477
+#: pro/licensorpro-client/licensorpro-client.php:2515
 msgid "The licensing server does not know this plugin. Update the plugin, or reply to your purchase email."
 msgstr "El servidor de licencias no reconoce este plugin. Actualiza el plugin o responde a tu correo de compra."
 
-#: pro/licensorpro-client/licensorpro-client.php:2479
+#: pro/licensorpro-client/licensorpro-client.php:2517
 msgid "This site's license session ran out. Check the license again to renew it."
 msgstr "La sesión de licencia de este sitio ha caducado. Vuelve a comprobar la licencia para renovarla."
 
-#: pro/licensorpro-client/licensorpro-client.php:2482
+#: pro/licensorpro-client/licensorpro-client.php:2520
 msgid "The download link has expired. Check for updates again to get a fresh one."
 msgstr "El enlace de descarga ha caducado. Vuelve a buscar actualizaciones para obtener uno nuevo."
 
-#: pro/licensorpro-client/licensorpro-client.php:2484
+#: pro/licensorpro-client/licensorpro-client.php:2522
 msgid "The download is not on the server right now. Try again later, or download the zip from your account."
 msgstr "La descarga no está en el servidor ahora mismo. Inténtalo más tarde o descarga el zip desde tu cuenta."
 
-#: pro/licensorpro-client/licensorpro-client.php:2486
+#: pro/licensorpro-client/licensorpro-client.php:2524
 msgid "Enter a valid email address."
 msgstr "Introduce una dirección de correo válida."
 
-#: pro/licensorpro-client/licensorpro-client.php:2489
+#: pro/licensorpro-client/licensorpro-client.php:2527
 msgid "The request to the licensing server was missing details. Reload this page and try again."
 msgstr "A la solicitud al servidor de licencias le faltaban datos. Recarga esta página e inténtalo de nuevo."
 
-#: pro/licensorpro-client/licensorpro-client.php:2493
+#: pro/licensorpro-client/licensorpro-client.php:2531
 msgid "The answer from the licensing server could not be verified, so it was not trusted. Try again in a few minutes. If it keeps happening, reply to your purchase email."
 msgstr "No se pudo verificar la respuesta del servidor de licencias, así que no se ha dado por buena. Inténtalo de nuevo en unos minutos. Si sigue pasando, responde a tu correo de compra."
 
-#: pro/licensorpro-client/licensorpro-client.php:2496
+#: pro/licensorpro-client/licensorpro-client.php:2534
 msgid "Could not reach the licensing server. Your site may be blocking outbound requests. This is usually temporary, so try again in a minute."
 msgstr "No se pudo conectar con el servidor de licencias. Puede que tu sitio bloquee las conexiones salientes. Suele ser temporal, así que vuelve a intentarlo en un minuto."
 
-#: pro/licensorpro-client/licensorpro-client.php:2499
+#: pro/licensorpro-client/licensorpro-client.php:2537
 msgid "Too many attempts in a short window. Wait a minute and try again."
 msgstr "Demasiados intentos en poco tiempo. Espera un minuto y vuelve a intentarlo."
 
-#: pro/licensorpro-client/licensorpro-client.php:2501
+#: pro/licensorpro-client/licensorpro-client.php:2539
 msgid "The licensing server had a problem on its side. Your key was not rejected. Try again in a few minutes, and if it keeps happening, reply to your purchase email."
 msgstr "El servidor de licencias tuvo un problema por su parte. Tu clave no se ha rechazado. Vuelve a intentarlo en unos minutos y, si sigue pasando, responde al correo de tu compra."
 
 #. translators: %s: short error code from the licensing server
-#: pro/licensorpro-client/licensorpro-client.php:2505
+#: pro/licensorpro-client/licensorpro-client.php:2543
 #, php-format
 msgid "The licensing server could not confirm this license (%s). Try again in a few minutes. If it keeps happening, reply to your purchase email and quote that code."
 msgstr "El servidor de licencias no pudo confirmar esta licencia (%s). Inténtalo de nuevo en unos minutos. Si sigue pasando, responde a tu correo de compra e indica ese código."
 
-#: pro/licensorpro-client/licensorpro-client.php:2531
+#: pro/licensorpro-client/licensorpro-client.php:2569
 msgid "Permission denied."
 msgstr "Permiso denegado."
 
 #. Plugin Name of the plugin
 #: jnk-linkweave.php
-#: includes/class-abilities.php:67
+#: includes/class-abilities.php:68
 #: editor/src/index.js:20
 #: editor/src/index.js:24
 msgid "JnK Linkweave"
@@ -581,144 +588,236 @@ msgstr "JnK Plugins"
 msgid "https://jnkplugins.com"
 msgstr "https://jnkplugins.com"
 
-#: admin/class-admin.php:34
+#: admin/class-admin.php:36
 msgid "JnK Linkweave database tables"
 msgstr "Tablas de la base de datos de JnK Linkweave"
 
-#: admin/class-admin.php:50
+#: admin/class-admin.php:52
 msgid "JnK Linkweave is missing database tables"
 msgstr "A JnK Linkweave le faltan tablas en la base de datos"
 
-#: admin/class-admin.php:53
-msgid "Link suggestions and the reports cannot work without these tables. Send this list to support (jnkplugins.com/contact):"
-msgstr "Las sugerencias de enlaces y los informes no funcionan sin estas tablas. Envía esta lista al soporte (jnkplugins.com/contact):"
+#: admin/class-admin.php:55
+msgid "Link suggestions and the reports cannot work without these tables:"
+msgstr "Las sugerencias de enlaces y los informes no funcionan sin estas tablas:"
 
-#: admin/class-admin.php:62
+#: admin/class-admin.php:57
+msgid "Send us a note from Linkweave's Feedback page with site info ticked; it includes this list for you."
+msgstr "Envíanos una nota desde la página Opiniones de Linkweave con la información del sitio marcada; incluye esta lista por ti."
+
+#: admin/class-admin.php:58
+msgid "Open the Feedback page"
+msgstr "Abrir la página Opiniones"
+
+#: admin/class-admin.php:65
 msgid "JnK Linkweave Pro data is ready"
 msgstr "Los datos de JnK Linkweave Pro están listos"
 
-#: admin/class-admin.php:62
+#: admin/class-admin.php:65
 msgid "JnK Linkweave database tables are ready"
 msgstr "Las tablas de la base de datos de JnK Linkweave están listas"
 
 #. translators: %d: number of database tables
-#: admin/class-admin.php:67
+#: admin/class-admin.php:70
 #, php-format
 msgid "The %d table JnK Linkweave needs is in the database."
 msgid_plural "All %d tables JnK Linkweave needs are in the database."
 msgstr[0] "La %d tabla que necesita JnK Linkweave está en la base de datos."
 msgstr[1] "Las %d tablas que necesita JnK Linkweave están en la base de datos."
 
-#: admin/class-admin.php:91
+#: admin/class-admin.php:94
 msgid "JnK Linkweave could not create its database tables."
 msgstr "JnK Linkweave no pudo crear sus tablas en la base de datos."
 
-#: admin/class-admin.php:92
-msgid "Link suggestions and the reports need them. Send the details below to support (jnkplugins.com/contact) and we will sort it out with you."
-msgstr "Las sugerencias de enlaces y los informes las necesitan. Envía los detalles de abajo al soporte (jnkplugins.com/contact) y lo resolvemos contigo."
+#: admin/class-admin.php:95
+msgid "Link suggestions and the reports need them. Send us a note from the Feedback page (site info adds these details for you) and we will sort it out with you."
+msgstr "Las sugerencias de enlaces y los informes las necesitan. Envíanos una nota desde la página Opiniones (la información del sitio añade estos detalles por ti) y lo resolveremos contigo."
+
+#: admin/class-admin.php:98
+msgid "Send feedback"
+msgstr "Enviar opinión"
 
 #. translators: %s: plugin name.
-#: admin/class-admin.php:129
+#: admin/class-admin.php:134
 #, php-format
 msgid "%s is ready."
 msgstr "%s está listo."
 
-#: admin/class-admin.php:131
+#: admin/class-admin.php:136
 msgid "Start here"
 msgstr "Empieza aquí"
 
-#: admin/class-admin.php:189
+#: admin/class-admin.php:194
 msgid "This is JnK Linkweave Pro, but no license is active on this site, so the Pro features are switched off: the URL Changer, link click analytics, Search Console targeting, the auto-link map, the Anchor Text and Links per post reports, broken-link repair, related posts, link preview cards, bulk link insertion, the link check before you publish, extra rule options, cross-site linking, AI re-ranking, AI assistant access and the CSV exports."
 msgstr "Esto es JnK Linkweave Pro, pero no hay ninguna licencia activa en este sitio, así que las funciones Pro están desactivadas: el cambiador de URL, las estadísticas de clics en enlaces, la segmentación con Search Console, el mapa de enlaces automáticos, los informes de texto de anclaje y de enlaces por entrada, la reparación de enlaces rotos, las entradas relacionadas, las tarjetas de vista previa, la inserción de enlaces en bloque, la revisión de enlaces antes de publicar, las opciones extra de las reglas, los enlaces entre sitios, la reordenación con IA, el acceso para asistentes de IA y las exportaciones CSV."
 
-#: admin/class-admin.php:191
+#: admin/class-admin.php:196
 #: admin/views/upgrade.php:74
 msgid "Enter your license key"
 msgstr "Introduce tu clave de licencia"
 
-#: admin/class-admin.php:201
-#: admin/class-admin.php:313
-#: admin/class-ui.php:114
+#: admin/class-admin.php:206
+#: admin/class-admin.php:318
+#: admin/class-ui.php:118
 #: admin/views/settings.php:25
 msgid "Settings"
 msgstr "Ajustes"
 
-#: admin/class-admin.php:208
-#: admin/class-admin.php:348
-#: admin/class-admin.php:349
+#: admin/class-admin.php:213
+#: admin/class-admin.php:364
+#: admin/class-admin.php:365
 msgid "Upgrade to Pro"
 msgstr "Mejorar a Pro"
 
-#: admin/class-admin.php:234
+#: admin/class-admin.php:239
 msgid "View details"
 msgstr "Ver detalles"
 
-#: admin/class-admin.php:239
+#: admin/class-admin.php:244
 msgid "Docs"
 msgstr "Documentación"
 
-#: admin/class-admin.php:241
+#: admin/class-admin.php:246
 msgid "Support"
 msgstr "Soporte"
 
-#: admin/class-admin.php:308
+#: admin/class-admin.php:313
 #: admin/class-ui.php:21
-#: admin/views/dashboard.php:65
+#: admin/views/dashboard.php:66
 msgid "Overview"
 msgstr "Resumen"
 
-#: admin/class-admin.php:309
+#: admin/class-admin.php:314
 #: admin/class-ui.php:22
 #: admin/views/rules.php:11
 msgid "Auto-link rules"
 msgstr "Reglas de enlace automático"
 
-#: admin/class-admin.php:310
+#: admin/class-admin.php:315
 #: admin/class-ui.php:23
 msgid "Orphans"
 msgstr "Huérfanas"
 
-#: admin/class-admin.php:311
+#: admin/class-admin.php:316
 #: admin/class-ui.php:24
 #: admin/views/inbound.php:6
 msgid "Inbound links"
 msgstr "Enlaces entrantes"
 
-#: admin/class-admin.php:312
+#: admin/class-admin.php:317
 #: admin/class-ui.php:25
 #: admin/views/broken.php:9
-#: admin/views/dashboard.php:136
+#: admin/views/dashboard.php:137
 msgid "Broken links"
 msgstr "Enlaces rotos"
 
-#: admin/class-admin.php:314
+#: admin/class-admin.php:319
 #: admin/class-ui.php:41
 #: admin/views/assistants.php:34
 msgid "AI assistants"
 msgstr "Asistentes de IA"
 
-#: admin/class-admin.php:315
+#: admin/class-admin.php:320
 #: admin/class-ui.php:40
 #: admin/views/domains.php:16
 msgid "Sites you link to"
 msgstr "Sitios a los que enlazas"
 
-#: admin/class-admin.php:401
-#: admin/views/dashboard.php:62
+#: admin/class-admin.php:334
+#: admin/class-admin.php:335
+#: admin/class-ui.php:116
+#: admin/views/feedback.php:15
+msgid "Feedback"
+msgstr "Opiniones"
+
+#: admin/class-admin.php:417
+msgid "Suggestions"
+msgstr "Sugerencias"
+
+#: admin/class-admin.php:418
+msgid "On your site"
+msgstr "En tu sitio"
+
+#: admin/class-admin.php:419
+#: admin/views/domains.php:109
+msgid "Site"
+msgstr "Sitio"
+
+#: admin/class-admin.php:422
+#: admin/views/settings.php:30
+msgid "What Linkweave reads"
+msgstr "Qué lee Linkweave"
+
+#: admin/class-admin.php:423
+#: admin/views/settings.php:64
+msgid "Matching"
+msgstr "Coincidencias"
+
+#: admin/class-admin.php:424
+msgid "Priority pages"
+msgstr "Páginas prioritarias"
+
+#: admin/class-admin.php:425
+msgid "AI"
+msgstr "IA"
+
+#: admin/class-admin.php:426
+#: admin/views/upgrade.php:41
+msgid "Related posts"
+msgstr "Entradas relacionadas"
+
+#: admin/class-admin.php:427
+#: admin/views/upgrade.php:42
+msgid "Link preview cards"
+msgstr "Tarjetas de vista previa de enlaces"
+
+#: admin/class-admin.php:428
+msgid "Click counting"
+msgstr "Recuento de clics"
+
+#: admin/class-admin.php:429
+msgid "Broken link emails"
+msgstr "Correos de enlaces rotos"
+
+#: admin/class-admin.php:430
+msgid "Who can use it"
+msgstr "Quién puede usarlo"
+
+#: admin/class-admin.php:431
+msgid "Data"
+msgstr "Datos"
+
+#: admin/class-admin.php:432
+msgid "License"
+msgstr "Licencia"
+
+#: admin/class-admin.php:434
+msgid "Find a setting…"
+msgstr "Buscar un ajuste…"
+
+#: admin/class-admin.php:435
+msgid "No setting matches."
+msgstr "Ningún ajuste coincide."
+
+#: admin/class-admin.php:436
+msgid "Settings sections"
+msgstr "Secciones de ajustes"
+
+#: admin/class-admin.php:442
+#: admin/views/dashboard.php:63
 msgid "Rebuild index"
 msgstr "Reconstruir índice"
 
-#: admin/class-admin.php:402
+#: admin/class-admin.php:443
 msgid "Reading your posts…"
 msgstr "Leyendo tus entradas…"
 
-#: admin/class-admin.php:403
+#: admin/class-admin.php:444
 #: admin/views/assistants.php:211
 msgid "Done"
 msgstr "Hecho"
 
 #. translators: %d: number of posts read.
-#: admin/class-admin.php:405
+#: admin/class-admin.php:446
 #, php-format
 msgid "Last full read: just now (%d posts)"
 msgstr "Última lectura completa: ahora mismo (%d entradas)"
@@ -731,6 +830,35 @@ msgstr "Lo siento, no tienes permiso para hacer eso."
 #: admin/class-assistants.php:140
 msgid "Sorry, you are not allowed to install plugins on this site."
 msgstr "Lo siento, no tienes permiso para instalar plugins en este sitio."
+
+#: admin/class-feedback.php:43
+msgid "Bug report"
+msgstr "Informe de error"
+
+#: admin/class-feedback.php:44
+msgid "Feature request"
+msgstr "Solicitud de función"
+
+#: admin/class-feedback.php:45
+msgid "Question"
+msgstr "Pregunta"
+
+#: admin/class-feedback.php:46
+msgid "Praise"
+msgstr "Elogio"
+
+#: admin/class-feedback.php:47
+msgid "Other"
+msgstr "Otro"
+
+#: admin/class-feedback.php:55
+msgid "You do not have permission to do this."
+msgstr "No tienes permiso para hacer esto."
+
+#: admin/class-feedback.php:162
+#: admin/views/upgrade.php:15
+msgid "You do not have permission to access this page."
+msgstr "No tienes permiso para acceder a esta página."
 
 #: admin/class-posts-column.php:37
 msgid "Internal links: how many of your posts link here, and how many links this post sends out"
@@ -1067,255 +1195,255 @@ msgstr "Comprobar todos los enlaces ahora"
 msgid "Links in your posts that lead to a page that no longer exists. Linkweave checks every day; you can also check right now."
 msgstr "Enlaces de tus entradas que llevan a una página que ya no existe. Linkweave los comprueba cada día; también puedes comprobarlos ahora mismo."
 
-#: admin/views/dashboard.php:61
+#: admin/views/dashboard.php:62
 #: admin/assets/js/admin.js:328
 msgid "Run now"
 msgstr "Ejecutar ahora"
 
-#: admin/views/dashboard.php:66
+#: admin/views/dashboard.php:67
 msgid "How your internal links are doing, and what to fix next."
 msgstr "Cómo van tus enlaces internos y qué arreglar a continuación."
 
-#: admin/views/dashboard.php:73
+#: admin/views/dashboard.php:74
 msgid "Linkweave is updating its index."
 msgstr "Linkweave está actualizando su índice."
 
-#: admin/views/dashboard.php:74
+#: admin/views/dashboard.php:75
 msgid "Suggestions keep working from the current index until the update is done. This page updates by itself."
 msgstr "Las sugerencias siguen funcionando con el índice actual hasta que termine la actualización. Esta página se actualiza sola."
 
-#: admin/views/dashboard.php:78
+#: admin/views/dashboard.php:79
 msgid "Linkweave is reading your posts for the first time."
 msgstr "Linkweave está leyendo tus entradas por primera vez."
 
-#: admin/views/dashboard.php:79
+#: admin/views/dashboard.php:80
 msgid "This page updates by itself. If it still says Queued after a few seconds, click Run now."
 msgstr "Esta página se actualiza sola. Si después de unos segundos sigue diciendo En cola, haz clic en Ejecutar ahora."
 
-#: admin/views/dashboard.php:83
+#: admin/views/dashboard.php:84
 msgid "The last read of your posts stopped before it finished."
 msgstr "La última lectura de tus entradas se detuvo antes de terminar."
 
-#: admin/views/dashboard.php:84
+#: admin/views/dashboard.php:85
 msgid "Nothing is lost. Click Run it again now, top right."
 msgstr "No se ha perdido nada. Haz clic en Volver a ejecutar ahora, arriba a la derecha."
 
-#: admin/views/dashboard.php:88
+#: admin/views/dashboard.php:89
 msgid "Start here: let Linkweave read your posts once."
 msgstr "Empieza aquí: deja que Linkweave lea tus entradas una vez."
 
-#: admin/views/dashboard.php:89
+#: admin/views/dashboard.php:90
 msgid "Linkweave suggests links by comparing your posts with each other. Click Rebuild index; it takes a minute or two on most sites and then keeps itself up to date as you publish."
 msgstr "Linkweave sugiere enlaces comparando tus entradas entre sí. Haz clic en Reconstruir índice; en la mayoría de los sitios tarda un minuto o dos y luego se mantiene al día a medida que publicas."
 
-#: admin/views/dashboard.php:95
+#: admin/views/dashboard.php:96
 msgid "Posts Linkweave knows"
 msgstr "Entradas que Linkweave conoce"
 
-#: admin/views/dashboard.php:99
+#: admin/views/dashboard.php:100
 #: admin/assets/js/admin.js:313
 msgid "Queued, waiting for WordPress to start it"
 msgstr "En cola, esperando a que WordPress la inicie"
 
 #. translators: 1: posts read so far, 2: total posts.
-#: admin/views/dashboard.php:103
+#: admin/views/dashboard.php:104
 #: admin/assets/js/admin.js:320
 #, php-format
 msgid "Reading posts %1$d of %2$d"
 msgstr "Leyendo entradas: %1$d de %2$d"
 
 #. translators: %s: time of the last full rebuild.
-#: admin/views/dashboard.php:110
+#: admin/views/dashboard.php:111
 #, php-format
 msgid "Last full read: %s"
 msgstr "Última lectura completa: %s"
 
-#: admin/views/dashboard.php:111
+#: admin/views/dashboard.php:112
 msgid "never"
 msgstr "nunca"
 
 #. translators: %s: number of published posts left out of the index.
-#: admin/views/dashboard.php:118
+#: admin/views/dashboard.php:119
 #, php-format
 msgid "Plus %s published post too short to compare (counted in the other reports)"
 msgid_plural "Plus %s published posts too short to compare (counted in the other reports)"
 msgstr[0] "Y %s entrada publicada demasiado corta para comparar (cuenta en los demás informes)"
 msgstr[1] "Y %s entradas publicadas demasiado cortas para comparar (cuentan en los demás informes)"
 
-#: admin/views/dashboard.php:124
+#: admin/views/dashboard.php:125
 #: admin/views/orphans.php:15
 msgid "Posts nothing links to"
 msgstr "Entradas a las que no enlaza nada"
 
-#: admin/views/dashboard.php:126
-#: admin/views/dashboard.php:138
-#: admin/views/dashboard.php:144
-#: admin/views/dashboard.php:160
-#: admin/views/dashboard.php:192
-#: admin/views/dashboard.php:240
+#: admin/views/dashboard.php:127
+#: admin/views/dashboard.php:139
+#: admin/views/dashboard.php:145
+#: admin/views/dashboard.php:161
+#: admin/views/dashboard.php:193
+#: admin/views/dashboard.php:241
 msgid "Counted after the first read"
 msgstr "Se cuenta tras la primera lectura"
 
-#: admin/views/dashboard.php:126
+#: admin/views/dashboard.php:127
 msgid "Readers and search engines struggle to find these"
 msgstr "A los lectores y a los buscadores les cuesta encontrarlas"
 
-#: admin/views/dashboard.php:126
+#: admin/views/dashboard.php:127
 msgid "Every post has at least one link in"
 msgstr "Cada entrada tiene al menos un enlace entrante"
 
 #. translators: %s: number of posts whose only inbound links come from auto-link rules.
-#: admin/views/dashboard.php:130
+#: admin/views/dashboard.php:131
 #, php-format
 msgid "Plus %s post linked only by auto-link rules"
 msgid_plural "Plus %s posts linked only by auto-link rules"
 msgstr[0] "Más %s entrada enlazada solo por reglas de enlace automático"
 msgstr[1] "Más %s entradas enlazadas solo por reglas de enlace automático"
 
-#: admin/views/dashboard.php:138
+#: admin/views/dashboard.php:139
 msgid "Links that lead to a missing page"
 msgstr "Enlaces que llevan a una página que no existe"
 
-#: admin/views/dashboard.php:138
+#: admin/views/dashboard.php:139
 msgid "No dead links found"
 msgstr "No se han encontrado enlaces rotos"
 
-#: admin/views/dashboard.php:141
+#: admin/views/dashboard.php:142
 msgid "Internal links"
 msgstr "Enlaces internos"
 
 #. translators: %s: number of active auto-link rules.
-#: admin/views/dashboard.php:146
+#: admin/views/dashboard.php:147
 #, php-format
 msgid "Plus %s auto-link rule"
 msgid_plural "Plus %s auto-link rules"
 msgstr[0] "Más %s regla de enlace automático"
 msgstr[1] "Más %s reglas de enlace automático"
 
-#: admin/views/dashboard.php:155
+#: admin/views/dashboard.php:156
 msgid "Link coverage"
 msgstr "Cobertura de enlaces"
 
-#: admin/views/dashboard.php:156
+#: admin/views/dashboard.php:157
 msgid "How many internal links point at each of your posts. Aim to move posts out of the red."
 msgstr "Cuántos enlaces internos apuntan a cada una de tus entradas. Intenta sacar las entradas de la zona roja."
 
-#: admin/views/dashboard.php:164
+#: admin/views/dashboard.php:165
 #: admin/assets/js/linkmap.js:28
 msgid "No links in"
 msgstr "Sin enlaces entrantes"
 
-#: admin/views/dashboard.php:165
+#: admin/views/dashboard.php:166
 #: admin/assets/js/linkmap.js:29
 msgid "1 to 2 links"
 msgstr "De 1 a 2 enlaces"
 
-#: admin/views/dashboard.php:166
+#: admin/views/dashboard.php:167
 #: admin/assets/js/linkmap.js:30
 msgid "3 to 5 links"
 msgstr "De 3 a 5 enlaces"
 
-#: admin/views/dashboard.php:167
+#: admin/views/dashboard.php:168
 #: admin/assets/js/linkmap.js:31
 msgid "6 or more"
 msgstr "6 o más"
 
-#: admin/views/dashboard.php:170
+#: admin/views/dashboard.php:171
 msgid "Share of posts by number of internal links pointing at them"
 msgstr "Porcentaje de entradas según los enlaces internos que reciben"
 
-#: admin/views/dashboard.php:187
+#: admin/views/dashboard.php:188
 msgid "Posts that need a link"
 msgstr "Entradas que necesitan un enlace"
 
-#: admin/views/dashboard.php:188
+#: admin/views/dashboard.php:189
 msgid "Open one and Linkweave shows which of your posts should link to it."
 msgstr "Abre una y Linkweave te muestra cuáles de tus entradas deberían enlazarla."
 
-#: admin/views/dashboard.php:189
+#: admin/views/dashboard.php:190
 msgid "See all"
 msgstr "Ver todo"
 
-#: admin/views/dashboard.php:194
+#: admin/views/dashboard.php:195
 msgid "Nothing to fix"
 msgstr "Nada que arreglar"
 
-#: admin/views/dashboard.php:194
+#: admin/views/dashboard.php:195
 msgid "Every post has at least one internal link pointing at it."
 msgstr "Cada entrada tiene al menos un enlace interno que apunta a ella."
 
-#: admin/views/dashboard.php:202
+#: admin/views/dashboard.php:203
 msgid "0 links in"
 msgstr "0 enlaces entrantes"
 
-#: admin/views/dashboard.php:218
+#: admin/views/dashboard.php:219
 msgid "Getting started"
 msgstr "Primeros pasos"
 
-#: admin/views/dashboard.php:220
+#: admin/views/dashboard.php:221
 msgid "Three more steps to a well-linked site."
 msgstr "Tres pasos más para un sitio bien enlazado."
 
-#: admin/views/dashboard.php:220
+#: admin/views/dashboard.php:221
 msgid "Four steps to a well-linked site."
 msgstr "Cuatro pasos para un sitio bien enlazado."
 
-#: admin/views/dashboard.php:223
+#: admin/views/dashboard.php:224
 msgid "Let Linkweave read your posts"
 msgstr "Deja que Linkweave lea tus entradas"
 
-#: admin/views/dashboard.php:223
+#: admin/views/dashboard.php:224
 msgid "Rebuild index, top right."
 msgstr "Reconstruir índice, arriba a la derecha."
 
-#: admin/views/dashboard.php:225
+#: admin/views/dashboard.php:226
 msgid "Add links while you write"
 msgstr "Añade enlaces mientras escribes"
 
-#: admin/views/dashboard.php:225
+#: admin/views/dashboard.php:226
 msgid "Open any post: suggestions appear in the Linkweave sidebar."
 msgstr "Abre cualquier entrada: las sugerencias aparecen en la barra lateral de Linkweave."
 
-#: admin/views/dashboard.php:226
+#: admin/views/dashboard.php:227
 msgid "Add an auto-link rule"
 msgstr "Añade una regla de enlace automático"
 
-#: admin/views/dashboard.php:226
+#: admin/views/dashboard.php:227
 msgid "Link a phrase to a page everywhere it appears."
 msgstr "Enlaza una frase a una página allí donde aparezca."
 
-#: admin/views/dashboard.php:227
+#: admin/views/dashboard.php:228
 msgid "Give every post a link in"
 msgstr "Dale a cada entrada un enlace entrante"
 
-#: admin/views/dashboard.php:227
+#: admin/views/dashboard.php:228
 msgid "Work down the list on the left."
 msgstr "Ve recorriendo la lista de la izquierda."
 
-#: admin/views/dashboard.php:235
+#: admin/views/dashboard.php:236
 msgid "Your most linked-to posts"
 msgstr "Tus entradas más enlazadas"
 
-#: admin/views/dashboard.php:236
+#: admin/views/dashboard.php:237
 msgid "The pages your own site points to most. Search engines treat these as your most important pages."
 msgstr "Las páginas a las que más apunta tu propio sitio. Los buscadores las consideran tus páginas más importantes."
 
-#: admin/views/dashboard.php:237
+#: admin/views/dashboard.php:238
 msgid "All posts"
 msgstr "Todas las entradas"
 
-#: admin/views/dashboard.php:242
+#: admin/views/dashboard.php:243
 msgid "No internal links yet"
 msgstr "Aún no hay enlaces internos"
 
-#: admin/views/dashboard.php:242
+#: admin/views/dashboard.php:243
 msgid "Once your posts link to each other, the busiest pages show up here."
 msgstr "Cuando tus entradas se enlacen entre sí, aquí aparecerán las páginas con más enlaces."
 
 #. translators: %s: number of links.
 #. translators: %s: how many links with these words point to this page.
 #. translators: %s: number of links in the description.
-#: admin/views/dashboard.php:253
+#: admin/views/dashboard.php:254
 #: admin/views/domains.php:49
 #, php-format
 msgid "%s link"
@@ -1433,34 +1561,94 @@ msgstr "Tus entradas solo enlazan a tu propio sitio, o los enlaces aún no se ha
 msgid "No site matches that filter."
 msgstr "Ningún sitio coincide con ese filtro."
 
-#: admin/views/domains.php:108
-msgid "Site"
-msgstr "Sitio"
-
-#: admin/views/domains.php:109
+#: admin/views/domains.php:110
 msgid "Links"
 msgstr "Enlaces"
 
-#: admin/views/domains.php:110
+#: admin/views/domains.php:111
 #: admin/views/inbound.php:22
 msgid "Posts"
 msgstr "Entradas"
 
-#: admin/views/domains.php:111
+#: admin/views/domains.php:112
 msgid "Nofollow"
 msgstr "Nofollow"
 
-#: admin/views/domains.php:112
+#: admin/views/domains.php:113
 msgid "Sponsored"
 msgstr "Patrocinado"
 
-#: admin/views/domains.php:113
+#: admin/views/domains.php:114
 msgid "Not working"
 msgstr "No funcionan"
 
-#: admin/views/domains.php:133
+#: admin/views/domains.php:134
 msgid "Read from the links saved in your posts. Links added by auto-link rules go to your own pages, so they are not here."
 msgstr "Se lee de los enlaces guardados en tus entradas. Los enlaces que añaden las reglas de enlace automático van a tus propias páginas, así que no aparecen aquí."
+
+#: admin/views/feedback.php:16
+msgid "Found a bug, have an idea, or a question? Your message goes straight to the people who make Linkweave."
+msgstr "¿Has encontrado un error, tienes una idea o una pregunta? Tu mensaje llega directamente a quienes hacen Linkweave."
+
+#: admin/views/feedback.php:17
+msgid "Read the FAQ"
+msgstr "Leer las preguntas frecuentes"
+
+#: admin/views/feedback.php:21
+msgid "Thanks! Your message was sent. If you left an email address, we will reply there."
+msgstr "¡Gracias! Tu mensaje se ha enviado. Si dejaste una dirección de correo, te responderemos allí."
+
+#: admin/views/feedback.php:23
+msgid "You have sent several messages in the last hour. Please try again a little later."
+msgstr "Has enviado varios mensajes en la última hora. Inténtalo de nuevo un poco más tarde."
+
+#: admin/views/feedback.php:25
+msgid "Please write a message before sending."
+msgstr "Escribe un mensaje antes de enviarlo."
+
+#: admin/views/feedback.php:27
+msgid "Sorry, your message could not be sent. Your site's email may not be set up. You can also write to support@jnkplugins.com."
+msgstr "Lo sentimos, no se pudo enviar tu mensaje. Puede que el correo de tu sitio no esté configurado. También puedes escribir a support@jnkplugins.com."
+
+#: admin/views/feedback.php:36
+msgid "Leave this field empty"
+msgstr "Deja este campo vacío"
+
+#: admin/views/feedback.php:42
+msgid "What is it about?"
+msgstr "¿De qué se trata?"
+
+#: admin/views/feedback.php:52
+msgid "Message"
+msgstr "Mensaje"
+
+#: admin/views/feedback.php:58
+msgid "Your email"
+msgstr "Tu correo electrónico"
+
+#: admin/views/feedback.php:61
+msgid "So we can reply. Clear it to send without one."
+msgstr "Para poder responderte. Bórralo para enviar sin él."
+
+#: admin/views/feedback.php:65
+msgid "Site info"
+msgstr "Información del sitio"
+
+#: admin/views/feedback.php:69
+msgid "Include basic site info to help us find the problem"
+msgstr "Incluir información básica del sitio para ayudarnos a encontrar el problema"
+
+#: admin/views/feedback.php:71
+msgid "Sends: WordPress, PHP and Linkweave versions, the active theme, your site URL and any missing database tables. No personal data."
+msgstr "Envía: las versiones de WordPress, PHP y Linkweave, el tema activo, la URL de tu sitio y las tablas de base de datos que falten. Ningún dato personal."
+
+#: admin/views/feedback.php:76
+msgid "Send message"
+msgstr "Enviar mensaje"
+
+#: admin/views/feedback.php:77
+msgid "Sent with your site's own email. Nothing else leaves your site."
+msgstr "Se envía con el propio correo de tu sitio. Nada más sale de tu sitio."
 
 #: admin/views/inbound.php:7
 msgid "How many of your own posts link to each page. The pages at the top are the ones your site treats as most important."
@@ -1513,135 +1701,119 @@ msgid "Choose what Linkweave reads and how picky its suggestions are."
 msgstr "Elige qué lee Linkweave y lo exigentes que son sus sugerencias."
 
 #: admin/views/settings.php:31
-msgid "License"
-msgstr "Licencia"
-
-#: admin/views/settings.php:34
-msgid "What Linkweave reads"
-msgstr "Qué lee Linkweave"
-
-#: admin/views/settings.php:35
 msgid "Which content is used for suggestions and reports."
 msgstr "Qué contenido se usa para las sugerencias y los informes."
 
-#: admin/views/settings.php:39
+#: admin/views/settings.php:35
 msgid "Post types"
 msgstr "Tipos de contenido"
 
-#: admin/views/settings.php:49
+#: admin/views/settings.php:45
 msgid "The kinds of content Linkweave reads and suggests links to. Posts and Pages by default, and Products when WooCommerce is active. Changes take effect straight away; adding a type reads those posts in the background."
 msgstr "Los tipos de contenido que Linkweave lee y a los que sugiere enlaces. Entradas y páginas por defecto, y también Productos si WooCommerce está activo. Los cambios se aplican al momento; si añades un tipo, esas entradas se leen en segundo plano."
 
-#: admin/views/settings.php:51
+#: admin/views/settings.php:47
 msgid "WooCommerce's Cart, Checkout and My account pages are always left out: what they show changes for each visitor."
 msgstr "Las páginas Carrito, Finalizar compra y Mi cuenta de WooCommerce siempre se dejan fuera: lo que muestran cambia para cada visitante."
 
-#: admin/views/settings.php:56
-#: includes/class-rest-api.php:661
+#: admin/views/settings.php:52
+#: includes/class-rest-api.php:663
 msgid "Shortest post to suggest"
 msgstr "Entrada más corta para sugerir"
 
-#: admin/views/settings.php:59
+#: admin/views/settings.php:55
 msgid "Very short posts are left out of suggestions. Small, common words (such as articles and conjunctions) are not counted, so 40 here is roughly an 80 to 100 word post."
 msgstr "Las entradas muy cortas se quedan fuera de las sugerencias. Las palabras cortas y comunes (como artículos y conjunciones) no cuentan, así que 40 aquí es más o menos una entrada de 80 a 100 palabras."
 
-#: admin/views/settings.php:63
+#: admin/views/settings.php:59
 msgid "Keep up to date"
 msgstr "Mantener al día"
 
-#: admin/views/settings.php:64
+#: admin/views/settings.php:60
 msgid "Re-read a post every time it is saved"
 msgstr "Volver a leer una entrada cada vez que se guarda"
 
-#: admin/views/settings.php:68
-msgid "Suggestions"
-msgstr "Sugerencias"
-
-#: admin/views/settings.php:69
+#: admin/views/settings.php:65
 msgid "How link ideas are picked and shown in the editor."
 msgstr "Cómo se eligen y se muestran las ideas de enlaces en el editor."
 
-#: admin/views/settings.php:73
+#: admin/views/settings.php:69
 msgid "How posts are matched"
 msgstr "Cómo se relacionan las entradas"
 
-#: admin/views/settings.php:76
+#: admin/views/settings.php:72
 msgid "Smart match (recommended)"
 msgstr "Coincidencia inteligente (recomendada)"
 
-#: admin/views/settings.php:77
+#: admin/views/settings.php:73
 msgid "Classic match"
 msgstr "Coincidencia clásica"
 
-#: admin/views/settings.php:79
+#: admin/views/settings.php:75
 msgid "Smart match is not fooled by a word repeated many times or by very long posts, so its suggestions are usually sharper. You can switch at any time."
 msgstr "La coincidencia inteligente no se deja engañar por una palabra repetida muchas veces ni por entradas muy largas, así que sus sugerencias suelen ser más precisas. Puedes cambiarla cuando quieras."
 
-#: admin/views/settings.php:83
-#: includes/class-rest-api.php:664
+#: admin/views/settings.php:79
+#: includes/class-rest-api.php:666
 msgid "Suggestions per post"
 msgstr "Sugerencias por entrada"
 
-#: admin/views/settings.php:86
+#: admin/views/settings.php:82
 msgid "How many link ideas the editor sidebar shows for each post (1 to 50)."
 msgstr "Cuántas ideas de enlace muestra la barra lateral del editor para cada entrada (de 1 a 50)."
 
-#: admin/views/settings.php:90
-#: includes/class-rest-api.php:667
+#: admin/views/settings.php:86
+#: includes/class-rest-api.php:669
 msgid "How close a match must be"
 msgstr "Lo parecida que debe ser una coincidencia"
 
-#: admin/views/settings.php:93
+#: admin/views/settings.php:89
 msgid "From 0 to 1. Lower shows more ideas, higher shows only very close matches. 0.25 is a good start."
 msgstr "De 0 a 1. Un valor más bajo muestra más ideas; uno más alto, solo coincidencias muy cercanas. 0.25 es un buen punto de partida."
 
-#: admin/views/settings.php:97
+#: admin/views/settings.php:93
 msgid "Words to ignore"
 msgstr "Palabras que ignorar"
 
-#: admin/views/settings.php:99
+#: admin/views/settings.php:95
 msgid "watch, online, free, review"
 msgstr "ver, online, gratis, reseña"
 
-#: admin/views/settings.php:100
+#: admin/views/settings.php:96
 msgid "Words your site uses in almost every post, so they say nothing about a topic. Separate them with commas. Words found in more than a third of your posts are already ignored. Saving a change rebuilds the index in the background."
 msgstr "Palabras que tu sitio usa en casi todas las entradas, así que no dicen nada sobre un tema. Sepáralas con comas. Las palabras que aparecen en más de un tercio de tus entradas ya se ignoran. Al guardar un cambio, el índice se reconstruye en segundo plano."
 
-#: admin/views/settings.php:112
+#: admin/views/settings.php:108
 msgid "If you remove the plugin"
 msgstr "Si eliminas el plugin"
 
-#: admin/views/settings.php:113
+#: admin/views/settings.php:109
 msgid "Your data is kept unless you say otherwise."
 msgstr "Tus datos se conservan salvo que digas lo contrario."
 
-#: admin/views/settings.php:117
+#: admin/views/settings.php:113
 msgid "When you delete the plugin"
 msgstr "Cuando borres el plugin"
 
-#: admin/views/settings.php:119
+#: admin/views/settings.php:115
 msgid "Also delete Linkweave's data (rules, reports and settings)"
 msgstr "Borrar también los datos de Linkweave (reglas, informes y ajustes)"
 
-#: admin/views/settings.php:120
+#: admin/views/settings.php:116
 msgid "Off by default, so nothing is lost if you deactivate the plugin, delete it, or a Pro license runs out."
 msgstr "Desactivado por defecto, para que no se pierda nada si desactivas el plugin, lo borras o caduca una licencia Pro."
 
-#: admin/views/settings.php:121
+#: admin/views/settings.php:117
 msgid "Deleting Linkweave will then permanently remove all your auto-link rules, reports and settings. Links already in your posts stay. This cannot be undone."
 msgstr "Al eliminar Linkweave se borrarán para siempre todas tus reglas de enlace automático, informes y ajustes. Los enlaces que ya están en tus entradas se quedan. No se puede deshacer."
 
-#: admin/views/settings.php:122
+#: admin/views/settings.php:118
 msgid "Tick this anyway?"
 msgstr "¿Marcarlo de todos modos?"
 
-#: admin/views/settings.php:141
+#: admin/views/settings.php:137
 msgid "Save settings"
 msgstr "Guardar ajustes"
-
-#: admin/views/upgrade.php:15
-msgid "You do not have permission to access this page."
-msgstr "No tienes permiso para acceder a esta página."
 
 #: admin/views/upgrade.php:28
 msgid "One-click auto-link map"
@@ -1748,16 +1920,8 @@ msgid "See every anchor you use, where it points, and which ones are over-used."
 msgstr "Mira cada texto ancla que usas, adónde apunta y cuáles se usan en exceso."
 
 #: admin/views/upgrade.php:41
-msgid "Related posts"
-msgstr "Entradas relacionadas"
-
-#: admin/views/upgrade.php:41
 msgid "A “Read more” list of related posts for readers, added with a shortcode."
 msgstr "Una lista «Leer más» de entradas relacionadas para los lectores, añadida con un shortcode."
-
-#: admin/views/upgrade.php:42
-msgid "Link preview cards"
-msgstr "Tarjetas de vista previa de enlaces"
 
 #: admin/views/upgrade.php:42
 msgid "Optional hover cards with title, image and excerpt on internal links."
@@ -1840,72 +2004,72 @@ msgstr "Plugins, Añadir nuevo, Subir plugin. WordPress muestra esta copia como 
 msgid "A notice at the top of the screen takes you to the box, in Linkweave Settings under License. The key is in your purchase email."
 msgstr "Un aviso en la parte superior de la pantalla te lleva al cuadro, en Ajustes de Linkweave, en Licencia. La clave está en el correo de tu compra."
 
-#: includes/class-abilities.php:68
+#: includes/class-abilities.php:69
 msgid "Internal-link reports and link suggestions from JnK Linkweave."
 msgstr "Informes de enlaces internos y sugerencias de enlaces de JnK Linkweave."
 
-#: includes/class-abilities.php:125
+#: includes/class-abilities.php:127
 msgid "List orphan posts"
 msgstr "Listar entradas huérfanas"
 
-#: includes/class-abilities.php:126
+#: includes/class-abilities.php:128
 msgid "Published posts that no other post on the site links to. Use it to find pages that need an internal link."
 msgstr "Entradas publicadas a las que no enlaza ninguna otra entrada del sitio. Úsalo para encontrar páginas que necesitan un enlace interno."
 
-#: includes/class-abilities.php:147
+#: includes/class-abilities.php:149
 msgid "Get link suggestions for a post"
 msgstr "Obtener sugerencias de enlaces para una entrada"
 
-#: includes/class-abilities.php:148
+#: includes/class-abilities.php:150
 msgid "Posts on this site that a given post should link to, best match first, with the words they share."
 msgstr "Entradas de este sitio a las que debería enlazar una entrada concreta, la mejor coincidencia primero, con las palabras que comparten."
 
-#: includes/class-abilities.php:183
+#: includes/class-abilities.php:185
 msgid "Find posts by title"
 msgstr "Buscar entradas por título"
 
-#: includes/class-abilities.php:184
+#: includes/class-abilities.php:186
 msgid "Published posts and pages whose title contains the given words, with their ID, title, address and post type. Use it to get the post IDs the other abilities need."
 msgstr "Entradas y páginas publicadas cuyo título contiene las palabras indicadas, con su ID, título, dirección y tipo de contenido. Úsalo para obtener los ID de entrada que necesitan las demás habilidades."
 
-#: includes/class-abilities.php:218
+#: includes/class-abilities.php:220
 msgid "Get internal link stats"
 msgstr "Obtener estadísticas de enlaces internos"
 
-#: includes/class-abilities.php:219
+#: includes/class-abilities.php:221
 msgid "Site-wide internal linking numbers: posts indexed, internal links, orphans, dead ends, broken links and active auto-link rules."
 msgstr "Cifras de enlazado interno de todo el sitio: entradas indexadas, enlaces internos, huérfanas, callejones sin salida, enlaces rotos y reglas automáticas activas."
 
-#: includes/class-abilities.php:238
+#: includes/class-abilities.php:240
 msgid "Get the links of one post"
 msgstr "Obtener los enlaces de una entrada"
 
-#: includes/class-abilities.php:239
+#: includes/class-abilities.php:241
 msgid "The internal links a post makes (outbound) and the posts that link to it (inbound), with their link text."
 msgstr "Los enlaces internos que hace una entrada (salientes) y las entradas que enlazan a ella (entrantes), con su texto del enlace."
 
-#: includes/class-abilities.php:261
+#: includes/class-abilities.php:263
 msgid "List broken links"
 msgstr "Listar enlaces rotos"
 
-#: includes/class-abilities.php:262
+#: includes/class-abilities.php:264
 msgid "Links found by the last broken-link check: the post they are in, where they point, their text, and whether the page is missing or did not answer."
 msgstr "Enlaces encontrados en la última comprobación de enlaces rotos: la entrada en la que están, adónde apuntan, su texto y si la página no existe o no respondió."
 
-#: includes/class-abilities.php:284
+#: includes/class-abilities.php:286
 msgid "List auto-link rules"
 msgstr "Listar reglas de enlace automático"
 
-#: includes/class-abilities.php:285
+#: includes/class-abilities.php:287
 msgid "The keyword-to-address rules that add links automatically, with how many posts each one links from."
 msgstr "Las reglas de palabra clave a dirección que añaden enlaces automáticamente, con cuántas entradas enlaza cada una."
 
-#: includes/class-abilities.php:346
+#: includes/class-abilities.php:348
 msgid "Give some words from the title to search for."
 msgstr "Indica algunas palabras del título que quieres buscar."
 
-#: includes/class-abilities.php:408
-#: includes/class-abilities.php:460
+#: includes/class-abilities.php:410
+#: includes/class-abilities.php:463
 msgid "Post not found."
 msgstr "No se ha encontrado la entrada."
 
@@ -1918,20 +2082,20 @@ msgid "Loading link ideas…"
 msgstr "Cargando ideas de enlaces…"
 
 #. translators: %s: the database's error message
-#: includes/class-index-builder.php:605
+#: includes/class-index-builder.php:606
 #, php-format
 msgid "The index table could not be created, so nothing can be indexed. The database said: %s"
 msgstr "No se pudo crear la tabla del índice, así que no se puede indexar nada. La base de datos dijo: %s"
 
-#: includes/class-index-builder.php:606
+#: includes/class-index-builder.php:607
 msgid "no reason given"
 msgstr "sin motivo indicado"
 
-#: includes/class-link-map.php:75
+#: includes/class-link-map.php:76
 msgid "No category"
 msgstr "Sin categoría"
 
-#: includes/class-link-map.php:84
+#: includes/class-link-map.php:85
 msgid "Other topics"
 msgstr "Otros temas"
 
@@ -1960,51 +2124,56 @@ msgid "Insert"
 msgstr "Insertar"
 
 #: includes/class-plugin.php:131
+#: editor/src/SuggestionItem.jsx:66
+msgid "Link added"
+msgstr "Enlace añadido"
+
+#: includes/class-plugin.php:132
 msgid "The link goes on a matching phrase already in your text when there is one; otherwise at the cursor. Select words first to link those instead."
 msgstr "El enlace va en una frase coincidente que ya esté en tu texto, si la hay; si no, en el cursor. Selecciona antes unas palabras para enlazar esas."
 
-#: includes/class-plugin.php:133
+#: includes/class-plugin.php:134
 msgid "Suggestions appear once this post is published: drafts are not indexed yet. Publish it, wait a moment, then click the button again."
 msgstr "Las sugerencias aparecen cuando esta entrada se publica: los borradores aún no se indexan. Publícala, espera un momento y vuelve a hacer clic en el botón."
 
-#: includes/class-plugin.php:134
+#: includes/class-plugin.php:135
 msgid "This post has not been indexed yet. It is normally picked up within a minute of saving; try again shortly, or rebuild the index from the JnK Linkweave dashboard."
 msgstr "Esta entrada aún no se ha indexado. Normalmente se procesa en menos de un minuto tras guardarla; vuelve a intentarlo en breve o reconstruye el índice desde el escritorio de JnK Linkweave."
 
 #. translators: 1: indexable word count of this post, 2: configured minimum.
-#: includes/class-plugin.php:136
+#: includes/class-plugin.php:137
 #, php-format
 msgid "This post is too short to index, so it has no suggestions yet. It has %1$d indexable words and the minimum is %2$d (small, common words are not counted)."
 msgstr "Esta entrada es demasiado corta para indexarla, así que aún no tiene sugerencias. Tiene %1$d palabras indexables y el mínimo es %2$d (las palabras cortas y comunes no cuentan)."
 
-#: includes/class-plugin.php:137
+#: includes/class-plugin.php:138
 msgid "This post type is not being indexed. You can add it under Post types in JnK Linkweave → Settings."
 msgstr "Este tipo de contenido no se está indexando. Puedes añadirlo en Tipos de contenido, en JnK Linkweave → Ajustes."
 
-#: includes/class-plugin.php:138
+#: includes/class-plugin.php:139
 msgid "No related posts cleared the relevance threshold for this one. Lowering Minimum relevance in Settings will surface weaker matches."
 msgstr "Ninguna entrada relacionada ha superado el umbral de relevancia para esta. Si bajas la relevancia mínima en los ajustes, aparecerán coincidencias más débiles."
 
-#: includes/class-plugin.php:139
+#: includes/class-plugin.php:140
 msgid "The index has not been built yet. Build it once from JnK Linkweave → Dashboard → Rebuild index."
 msgstr "El índice aún no se ha creado. Créalo una vez desde JnK Linkweave → Escritorio → Reconstruir índice."
 
-#: includes/class-plugin.php:142
+#: includes/class-plugin.php:143
 #: editor/src/strength.js:23
 msgid "Very close match"
 msgstr "Coincidencia muy cercana"
 
-#: includes/class-plugin.php:143
+#: includes/class-plugin.php:144
 #: editor/src/strength.js:26
 msgid "Close match"
 msgstr "Coincidencia cercana"
 
-#: includes/class-plugin.php:144
+#: includes/class-plugin.php:145
 #: editor/src/strength.js:29
 msgid "Related"
 msgstr "Relacionada"
 
-#: includes/class-plugin.php:145
+#: includes/class-plugin.php:146
 #: editor/src/strength.js:31
 msgid "Loosely related"
 msgstr "Poco relacionada"
@@ -2024,23 +2193,23 @@ msgid "A rule for “%1$s” already links to %2$s. With two rules for the same 
 msgstr "Ya hay una regla para «%1$s» que enlaza a %2$s. Con dos reglas para la misma frase, cada entrada recibe solo la primera. Edita esa regla o añade esta de todos modos."
 
 #. translators: 1: setting name, 2: the value entered, 3: the lowest allowed, which was saved.
-#: includes/class-rest-api.php:645
+#: includes/class-rest-api.php:647
 #, php-format
 msgid "%1$s: %2$s is below the lowest allowed, so %3$s was saved."
 msgstr "%1$s: %2$s está por debajo del mínimo permitido, así que se ha guardado %3$s."
 
 #. translators: 1: setting name, 2: the value entered, 3: lowest allowed, 4: highest allowed, 5: the value saved.
-#: includes/class-rest-api.php:652
+#: includes/class-rest-api.php:654
 #, php-format
 msgid "%1$s: %2$s is outside %3$s to %4$s, so %5$s was saved."
 msgstr "%1$s: %2$s está fuera del rango de %3$s a %4$s, así que se ha guardado %5$s."
 
-#: includes/class-rest-api.php:709
+#: includes/class-rest-api.php:711
 msgid "Your API key was not saved because this site does not use HTTPS; every other setting was saved. Switch the site to HTTPS, or pick the WordPress AI connection (Settings > Connectors) instead of your own key."
 msgstr "Tu clave de API no se guardó porque este sitio no usa HTTPS; el resto de los ajustes sí se guardaron. Cambia el sitio a HTTPS o elige la conexión de IA de WordPress (Ajustes > Conectores) en lugar de tu propia clave."
 
 #. translators: 1: characters in the phrase, 2: the most allowed.
-#: includes/class-rules-engine.php:1026
+#: includes/class-rules-engine.php:1027
 #, php-format
 msgid "This phrase is %1$d characters long. A rule phrase can be %2$d characters at most, so the rule was not saved. Use a shorter phrase."
 msgstr "Esta frase tiene %1$d caracteres. La frase de una regla puede tener %2$d como máximo, así que la regla no se ha guardado. Usa una frase más corta."
@@ -2432,20 +2601,20 @@ msgstr "Apunta a"
 msgid "Checked"
 msgstr "Comprobado"
 
-#: admin/assets/js/admin.js:1041
+#: admin/assets/js/admin.js:1236
 msgid "Saving…"
 msgstr "Guardando…"
 
-#: admin/assets/js/admin.js:1045
-#: admin/assets/js/admin.js:1049
+#: admin/assets/js/admin.js:1240
+#: admin/assets/js/admin.js:1244
 msgid "Settings saved."
 msgstr "Ajustes guardados."
 
-#: admin/assets/js/admin.js:1049
+#: admin/assets/js/admin.js:1244
 msgid "The index is being rebuilt in the background so the change reaches every post."
 msgstr "El índice se está reconstruyendo en segundo plano para que el cambio llegue a todas las entradas."
 
-#: admin/assets/js/admin.js:1062
+#: admin/assets/js/admin.js:1257
 msgid "Settings saved, with a change:"
 msgstr "Ajustes guardados, con un cambio:"
 
@@ -2581,7 +2750,7 @@ msgid "Could not load link ideas."
 msgstr "No se pudieron cargar las ideas de enlaces."
 
 #: editor/elementor/index.js:125
-#: editor/src/SuggestionItem.jsx:54
+#: editor/src/SuggestionItem.jsx:67
 msgid "Insert link"
 msgstr "Insertar enlace"
 
@@ -2667,16 +2836,16 @@ msgstr "Relevancia %s"
 
 #. translators: %s: comma-separated list of shared words.
 #: editor/src/InboundOpportunities.jsx:137
-#: editor/src/SuggestionItem.jsx:44
+#: editor/src/SuggestionItem.jsx:52
 msgid "Both mention: %s"
 msgstr "Ambas mencionan: %s"
 
 #: editor/src/InboundOpportunities.jsx:150
-#: editor/src/SuggestionList.jsx:143
-#: editor/src/SuggestionList.jsx:232
-#: editor/src/SuggestionList.jsx:248
-#: editor/src/SuggestionList.jsx:271
-#: editor/src/SuggestionList.jsx:302
+#: editor/src/SuggestionList.jsx:151
+#: editor/src/SuggestionList.jsx:240
+#: editor/src/SuggestionList.jsx:256
+#: editor/src/SuggestionList.jsx:279
+#: editor/src/SuggestionList.jsx:310
 msgid "Refresh"
 msgstr "Actualizar"
 
@@ -2689,67 +2858,76 @@ msgid "Posts that cover the same topic. Click into a paragraph, then insert a li
 msgstr "Entradas que tratan el mismo tema. Haz clic en un párrafo y luego inserta un enlace."
 
 #. translators: 1: plain-language strength, 2: raw relevance score.
-#: editor/src/SuggestionItem.jsx:8
+#: editor/src/SuggestionItem.jsx:12
 msgid "%1$s — relevance %2$s. Higher means more topic words in common."
 msgstr "%1$s: relevancia %2$s. Cuanto más alta, más palabras del tema en común."
 
-#: editor/src/SuggestionList.jsx:51
+#: editor/src/SuggestionList.jsx:54
 msgid "Click into the paragraph you want the link in, then insert."
 msgstr "Haz clic en el párrafo donde quieres el enlace y luego insértalo."
 
-#: editor/src/SuggestionList.jsx:75
+#: editor/src/SuggestionList.jsx:78
 msgid "That block cannot hold a link. Select a paragraph or list item and try again."
 msgstr "Ese bloque no puede contener un enlace. Selecciona un párrafo o un elemento de lista y vuelve a intentarlo."
 
 #. translators: 1: indexable word count of this post, 2: configured minimum.
-#: editor/src/SuggestionList.jsx:171
+#: editor/src/SuggestionList.jsx:179
 msgid "This post is too short to index, so it has no suggestions yet. It has %1$d indexable words and the minimum is %2$d. Small, common words are not counted, so that is roughly half the visible word count."
 msgstr "Esta entrada es demasiado corta para indexarla, así que aún no tiene sugerencias. Tiene %1$d palabras indexables y el mínimo es %2$d. Las palabras cortas y comunes no cuentan, así que eso es más o menos la mitad de las palabras visibles."
 
-#: editor/src/SuggestionList.jsx:180
+#: editor/src/SuggestionList.jsx:188
 msgid "Add a few more paragraphs, or lower the minimum in Settings."
 msgstr "Añade unos párrafos más o baja el mínimo en los ajustes."
 
-#: editor/src/SuggestionList.jsx:190
-#: editor/src/SuggestionList.jsx:210
+#: editor/src/SuggestionList.jsx:198
+#: editor/src/SuggestionList.jsx:218
 msgid "Open settings"
 msgstr "Abrir ajustes"
 
-#: editor/src/SuggestionList.jsx:200
+#: editor/src/SuggestionList.jsx:208
 msgid "This post type is not being indexed, so there is nothing to suggest here. You can add it under Post types in Settings."
 msgstr "Este tipo de contenido no se está indexando, así que aquí no hay nada que sugerir. Puedes añadirlo en Tipos de contenido, en los ajustes."
 
-#: editor/src/SuggestionList.jsx:220
+#: editor/src/SuggestionList.jsx:228
 msgid "No related posts cleared the relevance threshold for this one. That usually means it covers a topic nothing else on the site touches yet."
 msgstr "Ninguna entrada relacionada ha superado el umbral de relevancia para esta. Eso suele significar que trata un tema que todavía no toca nada más en el sitio."
 
-#: editor/src/SuggestionList.jsx:226
+#: editor/src/SuggestionList.jsx:234
 msgid "Lowering the minimum relevance score in Settings will surface weaker matches."
 msgstr "Si bajas la puntuación mínima de relevancia en los ajustes, aparecerán coincidencias más débiles."
 
-#: editor/src/SuggestionList.jsx:242
+#: editor/src/SuggestionList.jsx:250
 msgid "Suggestions appear once this post is published: drafts are not indexed yet. After publishing, this panel fills in within a minute or so."
 msgstr "Las sugerencias aparecen cuando esta entrada se publica: los borradores aún no se indexan. Tras publicarla, este panel se rellena en un minuto más o menos."
 
-#: editor/src/SuggestionList.jsx:258
+#: editor/src/SuggestionList.jsx:266
 msgid "This post has not been indexed yet. It is normally picked up within a minute of saving; a rebuild will catch it immediately."
 msgstr "Esta entrada aún no se ha indexado. Normalmente se procesa en menos de un minuto tras guardarla; una reconstrucción la incluirá al instante."
 
-#: editor/src/SuggestionList.jsx:268
+#: editor/src/SuggestionList.jsx:276
 msgid "Rebuild the index"
 msgstr "Reconstruir el índice"
 
-#: editor/src/SuggestionList.jsx:281
+#: editor/src/SuggestionList.jsx:289
 msgid "No suggestions yet. Linkweave ranks suggestions against an index of your existing posts, so that index has to be built once before it can suggest anything."
 msgstr "Aún no hay sugerencias. Linkweave ordena las sugerencias según un índice de tus entradas, así que hay que crear ese índice una vez antes de que pueda sugerir nada."
 
-#: editor/src/SuggestionList.jsx:292
+#: editor/src/SuggestionList.jsx:300
 msgid "Build the index"
 msgstr "Crear el índice"
 
-#: editor/src/SuggestionList.jsx:296
+#: editor/src/SuggestionList.jsx:304
 msgid "Already built it? Save this post, then refresh."
 msgstr "¿Ya lo creaste? Guarda esta entrada y luego actualiza."
+
+#~ msgid "Topically related posts that don’t yet link to this one. Select some and add the links in one click."
+#~ msgstr "Entradas del mismo tema que aún no enlazan a esta. Selecciona algunas y añade los enlaces en un clic."
+
+#~ msgid "Link suggestions and the reports cannot work without these tables. Send this list to support (jnkplugins.com/contact):"
+#~ msgstr "Las sugerencias de enlaces y los informes no funcionan sin estas tablas. Envía esta lista al soporte (jnkplugins.com/contact):"
+
+#~ msgid "Link suggestions and the reports need them. Send the details below to support (jnkplugins.com/contact) and we will sort it out with you."
+#~ msgstr "Las sugerencias de enlaces y los informes las necesitan. Envía los detalles de abajo al soporte (jnkplugins.com/contact) y lo resolvemos contigo."
 
 #~ msgid "How closely the two posts match"
 #~ msgstr "Lo parecidas que son las dos entradas"
@@ -2951,7 +3129,3 @@ msgstr "¿Ya lo creaste? Guarda esta entrada y luego actualiza."
 
 #~ msgid "Suggest links between the sites on your license, right in the editor."
 #~ msgstr "Sugiere enlaces entre los sitios de tu licencia, directamente en el editor."
-
-#: pro/licensorpro-client/licensorpro-client.php:1465
-msgid "Write a review"
-msgstr "Escribir una reseña"

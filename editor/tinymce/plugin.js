@@ -78,6 +78,23 @@
     }
 
     /** Relevance in words, as in the block editor sidebar (raw figure on hover). */
+    // The addresses the text links to now, compared without the scheme or a
+    // trailing slash. A suggestion already linked shows "Link added" instead of
+    // Insert, so the list never offers the link just inserted again before the
+    // post is saved (QA 23 Dec 2026).
+    function linkKey( url ) {
+        return String( url || "" ).trim().toLowerCase().replace( /^https?:\/\//, "" ).replace( /\/+$/, "" );
+    }
+    function linkedKeys( html ) {
+        const keys = {};
+        const re = /<a\b[^>]*\bhref=(["'])(.*?)\1/gi;
+        let m;
+        while ( ( m = re.exec( String( html || "" ) ) ) ) {
+            keys[ linkKey( decodeEntities( m[ 2 ] ) ) ] = true;
+        }
+        return keys;
+    }
+
     function strength( score, terms ) {
         const labels = i18n.strength || [ "Very close match", "Close match", "Related", "Loosely related" ];
         // One shared word is never a very close match (editor/src/strength.js).
@@ -365,6 +382,7 @@
                 // to 884 px after it was centred: at 1366 px it opened at left:-30px
                 // and cut the start of every title (QA 10 Nov 2026). A content box of
                 // a fixed width, never wider than the screen, keeps it as declared.
+                const linked = linkedKeys( editor.getContent() );
                 const winWidth = Math.max( 280, Math.min( 540, ( window.innerWidth || 1024 ) - 40 ) );
                 editor.windowManager.open( {
                     title: i18n.title,
@@ -376,7 +394,9 @@
                             '<div style="border-bottom:1px solid #eee;padding:6px 0;display:flex;justify-content:space-between;align-items:center;gap:8px">' +
                             '<span style="white-space:normal;flex:1 1 auto;min-width:0;overflow-wrap:anywhere"><strong>' + escape( decodeEntities( s.title ) ) + "</strong> " +
                             '<small title="' + escape( "Relevance " + Number( s.score ).toFixed( 2 ) ) + '">(' + escape( strength( Number( s.score ), s.matched_terms ) ) + ")</small></span>" +
-                            '<button type="button" class="button button-primary jnk-linkweave-pick" style="flex:0 0 auto" data-url="' + escape( s.url ) + '" data-title="' + escape( s.title ) + '" data-id="' + escape( s.target_id ) + '">' + escape( i18n.insert || "Insert" ) + "</button>" +
+                            ( linked[ linkKey( s.url ) ]
+                                ? '<button type="button" class="button" style="flex:0 0 auto" disabled>' + escape( i18n.added || "Link added" ) + "</button>"
+                                : '<button type="button" class="button button-primary jnk-linkweave-pick" style="flex:0 0 auto" data-url="' + escape( s.url ) + '" data-title="' + escape( s.title ) + '" data-id="' + escape( s.target_id ) + '">' + escape( i18n.insert || "Insert" ) + "</button>" ) +
                             "</div>"
                         ).join( "" ) +
                         "</div>",

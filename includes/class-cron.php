@@ -732,6 +732,60 @@ class Cron {
         return $written;
     }
 
+    /**
+     * Check, right now, the links of one post that have never been checked.
+     *
+     * A link that comes back into a post (an Undo of "Remove all links to missing
+     * pages") is written to the graph as unchecked, so the broken-links list kept
+     * saying "No broken links" until the next full check, with the dead link
+     * back in the post (video QA 23 Dec 2026). Links that already have a
+     * verdict keep it; at most $limit links are asked, so a big post cannot
+     * hold the request up.
+     *
+     * @return int How many of them point at a missing page.
+     */
+    public static function check_new_links_for_post( int $post_id, int $limit = 25 ): int {
+        global $wpdb;
+        if ( $post_id <= 0 ) {
+            return 0;
+        }
+        $table = $wpdb->prefix . "jnk_linkweave_links";
+        $rows  = $wpdb->get_results( $wpdb->prepare(
+            "SELECT id, source_post_id, target_post_id, target_url, is_broken FROM %i WHERE source_post_id = %d AND last_checked IS NULL ORDER BY id ASC LIMIT %d",
+            $table,
+            $post_id,
+            max( 1, $limit )
+        ) );
+        if ( ! $rows ) {
+            return 0;
+        }
+        // One state for the whole request: an Undo across many posts asks each
+        // address once, and stops asking the site itself once it does not answer.
+        static $state = null;
+        if ( null === $state || time() - (int) $state["started_at"] > 5 * MINUTE_IN_SECONDS ) {
+            $state = [ "started_at" => time(), "self_fail" => 0 ];
+        }
+        $broken = 0;
+        foreach ( $rows as $row ) {
+            self::$last_final_url = null;
+            $status = self::scan_verdict( $row, $state );
+            $wpdb->update(
+                $table,
+                [ "is_broken" => $status, "last_checked" => current_time( "mysql", true ) ],
+                [ "id" => (int) $row->id ],
+                [ "%d", "%s" ],
+                [ "%d" ]
+            );
+            /** This action is documented in scan_step(). */
+            do_action( "jnk_linkweave_link_checked", $row, $status, self::$last_final_url );
+            if ( self::LINK_BROKEN === $status ) {
+                $broken++;
+            }
+        }
+        self::bump_graph_version();
+        return $broken;
+    }
+
     public const LINKS_HOOK = "jnk_linkweave_refresh_post_links";
 
     /** Queue a background refresh of one post's links (used when auto-index is off). */

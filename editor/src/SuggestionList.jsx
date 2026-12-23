@@ -22,6 +22,8 @@ export default function SuggestionList() {
 	const [ loading, setLoading ] = useState( false );
 	const [ error, setError ] = useState( null );
 	const [ reason, setReason ] = useState( null );
+	// Suggestions inserted since the list was loaded (target id => true).
+	const [ used, setUsed ] = useState( {} );
 
 	const load = useCallback( () => {
 		if ( ! postId ) {
@@ -29,6 +31,7 @@ export default function SuggestionList() {
 		}
 		setLoading( true );
 		setError( null );
+		setUsed( {} );
 		fetchSuggestions( postId )
 			.then( ( res ) => {
 				setItems( res.suggestions || [] );
@@ -87,6 +90,10 @@ export default function SuggestionList() {
 			}
 
 			setError( null );
+			setUsed( ( prev ) => ( {
+				...prev,
+				[ suggestion.target_id ]: true,
+			} ) );
 			try {
 				await recordInsertion(
 					postId,
@@ -136,6 +143,7 @@ export default function SuggestionList() {
 						key={ s.target_id }
 						suggestion={ s }
 						onInsert={ insertLink }
+						used={ !! used[ s.target_id ] }
 					/>
 				) ) }
 			</ul>

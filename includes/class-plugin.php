@@ -128,6 +128,7 @@ final class Plugin {
                 "empty"   => __( "No suggestions for this post yet.", "jnk-linkweave" ),
                 "noPost"  => __( "Save the post once before requesting suggestions.", "jnk-linkweave" ),
                 "insert"  => __( "Insert", "jnk-linkweave" ),
+                "added"   => __( "Link added", "jnk-linkweave" ),
                 "hint"    => __( "The link goes on a matching phrase already in your text when there is one; otherwise at the cursor. Select words first to link those instead.", "jnk-linkweave" ),
                 "reasons" => [
                     "not_published" => __( "Suggestions appear once this post is published: drafts are not indexed yet. Publish it, wait a moment, then click the button again.", "jnk-linkweave" ),

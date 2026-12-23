@@ -54,6 +54,23 @@
         return el.value;
     }
 
+    // The addresses the text links to now, compared without the scheme or a
+    // trailing slash. A suggestion already linked shows "Link added" instead of
+    // Insert, so the list never offers the link just inserted again before the
+    // post is saved (QA 23 Dec 2026).
+    function linkKey( url ) {
+        return String( url || "" ).trim().toLowerCase().replace( /^https?:\/\//, "" ).replace( /\/+$/, "" );
+    }
+    function linkedKeys( html ) {
+        const keys = {};
+        const re = /<a\b[^>]*\bhref=(["'])(.*?)\1/gi;
+        let m;
+        while ( ( m = re.exec( String( html || "" ) ) ) ) {
+            keys[ linkKey( decodeEntities( m[ 2 ] ) ) ] = true;
+        }
+        return keys;
+    }
+
     function strength( score, terms ) {
         const labels = i18n.strength || [ "Very close match", "Close match", "Related", "Loosely related" ];
         // One shared word is never a very close match (editor/src/strength.js).
@@ -183,12 +200,15 @@
             showPanel( textarea, '<p style="white-space:normal">' + escape( emptyMessage( data && data.reason ) ) + "</p>" );
             return;
         }
+        const linked = linkedKeys( textarea.value );
         const panel = showPanel( textarea,
             ( i18n.hint ? '<p style="margin:0 0 8px;color:#50575e">' + escape( i18n.hint ) + "</p>" : "" ) +
             suggestions.map( ( s ) =>
                 '<div style="border-bottom:1px solid #eee;padding:6px 0;display:flex;justify-content:space-between;align-items:center;gap:8px">' +
                 "<span><strong>" + escape( decodeEntities( s.title ) ) + "</strong> <small>(" + escape( strength( Number( s.score ), s.matched_terms ) ) + ")</small></span>" +
-                '<button type="button" class="button button-primary button-small" data-url="' + escape( s.url ) + '" data-title="' + escape( s.title ) + '" data-id="' + escape( s.target_id ) + '">' + escape( i18n.insert || "Insert" ) + "</button></div>"
+                ( linked[ linkKey( s.url ) ]
+                    ? '<button type="button" class="button button-small" disabled>' + escape( i18n.added || "Link added" ) + "</button>"
+                    : '<button type="button" class="button button-primary button-small" data-url="' + escape( s.url ) + '" data-title="' + escape( s.title ) + '" data-id="' + escape( s.target_id ) + '">' + escape( i18n.insert || "Insert" ) + "</button>" ) + "</div>"
             ).join( "" )
         );
         panel.querySelectorAll( "button[data-url]" ).forEach( ( btn ) => {

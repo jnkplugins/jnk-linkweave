@@ -81,6 +81,11 @@
     background: #0e7490;
     color: #fff;
 }
+/* Inserted since the list was loaded: kept in place, greyed, button says so. */
+.jnk-linkweave-suggestion.is-used {
+    background: #f8fafc;
+    opacity: .7;
+}
 .jnk-linkweave-bulkbar {
     display: flex;
     align-items: center;
