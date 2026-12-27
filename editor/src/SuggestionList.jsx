@@ -4,7 +4,12 @@ import { Button, Spinner, Notice } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 import { fetchSuggestions, recordInsertion } from './api';
 import SuggestionItem from './SuggestionItem';
-import { contentHtml, placeAnchors, insertIntoFreeform } from './insert-anchor';
+import {
+	contentHtml,
+	placeAnchors,
+	insertIntoFreeform,
+	targetBlock,
+} from './insert-anchor';
 import useRefetchAfterSave from './use-refetch-after-save';
 
 export default function SuggestionList() {
@@ -12,10 +17,7 @@ export default function SuggestionList() {
 		( select ) => select( 'core/editor' ).getCurrentPostId(),
 		[]
 	);
-	const selectedBlock = useSelect(
-		( select ) => select( 'core/block-editor' ).getSelectedBlock(),
-		[]
-	);
+	const selectedBlock = useSelect( targetBlock, [] );
 	const { updateBlockAttributes } = useDispatch( 'core/block-editor' );
 
 	const [ items, setItems ] = useState( [] );
@@ -61,16 +63,21 @@ export default function SuggestionList() {
 
 			let anchorText = suggestion.title;
 			if ( selectedBlock.name === 'core/freeform' ) {
-				const result = insertIntoFreeform(
-					selectedBlock.clientId,
+				const added = insertIntoFreeform(
+					selectedBlock,
 					[ suggestion ],
-					contentHtml( selectedBlock )
+					updateBlockAttributes
 				);
-				if ( result !== true ) {
-					updateBlockAttributes( selectedBlock.clientId, {
-						content: result,
-					} );
+				if ( ! added.length ) {
+					setError(
+						__(
+							'Click into the paragraph you want the link in, then insert.',
+							'jnk-linkweave'
+						)
+					);
+					return;
 				}
+				anchorText = added[ 0 ].text;
 			} else {
 				const html = contentHtml( selectedBlock );
 				if ( html === null ) {

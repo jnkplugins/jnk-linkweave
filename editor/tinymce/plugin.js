@@ -354,6 +354,22 @@
         return false;
     }
 
+    /**
+     * Is the caret where TinyMCE leaves it before the writer clicks anywhere: the
+     * very start of a post that has text? A title put there was glued to the
+     * post's first word (QA 26 Dec 2026).
+     */
+    function caretNeverPlaced( editor ) {
+        const rng = editor.selection.getRng();
+        if ( ! rng || ! rng.collapsed || ! editor.getBody().textContent.trim() ) {
+            return false;
+        }
+        const before = editor.getDoc().createRange();
+        before.setStart( editor.getBody(), 0 );
+        before.setEnd( rng.startContainer, rng.startOffset );
+        return before.toString() === "";
+    }
+
     // The Code (Text) tab's button (editor/quicktags.js) places links with the same rules.
     window.JnkLinkweavePhrases = { titlePhrases: titlePhrases, phrasePattern: phrasePattern, readableTitle: readableTitle };
 
@@ -413,6 +429,7 @@
                                     return;
                                 }
                                 let anchor = editor.selection.getContent( { format: "text" } );
+                                let noPlace = false;
                                 editor.undoManager.transact( () => {
                                     if ( anchor ) {
                                         // The writer chose the words: link exactly those.
@@ -430,12 +447,21 @@
                                         anchor = placed;
                                         return;
                                     }
+                                    if ( caretNeverPlaced( editor ) ) {
+                                        noPlace = true;
+                                        return;
+                                    }
                                     anchor = readableTitle( title );
                                     editor.insertContent(
                                         ( needsSpaceBeforeCaret( editor ) ? " " : "" ) +
                                         '<a href="' + escape( rawUrl ) + '" class="jnk-linkweave-suggested">' + escape( anchor ) + "</a>"
                                     );
                                 } );
+                                if ( noPlace ) {
+                                    editor.windowManager.close();
+                                    editor.windowManager.alert( i18n.clickFirst );
+                                    return;
+                                }
                                 editor.fire( "change" );
                                 editor.nodeChanged();
                                 fetchJSON( "links/insert", {

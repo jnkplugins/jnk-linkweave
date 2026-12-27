@@ -4,7 +4,7 @@ Tags: internal links, internal linking, broken links, orphan pages, seo
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.32.2
+Stable tag: 1.32.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -170,6 +170,10 @@ alongside its build output, so no external download is needed to read or rebuild
 Running that regenerates the build output from the source. No other build step is required.
 
 == Changelog ==
+
+= 1.32.3 =
+* Fixed: in the block editor, "Insert link" on a post in the classic format (a Classic block) put the link at the very bottom of the post while the panel said "Link added". The link now goes on matching words in the paragraph you clicked, then on matching words elsewhere in the post, or else at the end of the paragraph you clicked, and the editor scrolls to it.
+* Fixed: in the Classic Editor, inserting a suggestion before clicking into the text no longer glues its title to the first word of the post. Linkweave asks you to click into a paragraph first.
 
 = 1.32.2 =
 * Changed: the readme says plainly that a licence key included in the download is activated automatically the first time an administrator opens the dashboard.

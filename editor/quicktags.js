@@ -145,6 +145,11 @@
                 textarea.value = placed.html;
                 anchor = placed.words;
             } else {
+                if ( startPos === 0 && value.trim() ) {
+                    // Never clicked into the text: the title would be glued to the first word.
+                    showPanel( textarea, "<p>" + escape( i18n.clickFirst ) + "</p>" );
+                    return false;
+                }
                 anchor = helpers ? helpers.readableTitle( title ) : decodeEntities( title );
                 const before = value.slice( 0, startPos );
                 const space = before && ! /\s$/.test( before ) ? " " : "";
@@ -215,8 +220,9 @@
             btn.addEventListener( "click", () => {
                 textarea.focus();
                 textarea.setSelectionRange( selStart, selEnd );
-                insert( textarea, btn.getAttribute( "data-url" ), btn.getAttribute( "data-title" ), parseInt( btn.getAttribute( "data-id" ), 10 ), postId );
-                closePanel();
+                if ( insert( textarea, btn.getAttribute( "data-url" ), btn.getAttribute( "data-title" ), parseInt( btn.getAttribute( "data-id" ), 10 ), postId ) !== false ) {
+                    closePanel();
+                }
             } );
         } );
     }, "", "", i18n.tooltip || "" );

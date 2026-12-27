@@ -3,7 +3,10 @@ import * as editorPkg from '@wordpress/editor';
 import * as editPostPkg from '@wordpress/edit-post';
 import { __ } from '@wordpress/i18n';
 import Sidebar from './Sidebar';
+import { watchClicks } from './insert-anchor';
 import './editor.css';
+
+watchClicks();
 
 // PluginSidebar moved from @wordpress/edit-post to @wordpress/editor in WP 6.6.
 // Pick the canonical location when available so newer WPs don't log a
